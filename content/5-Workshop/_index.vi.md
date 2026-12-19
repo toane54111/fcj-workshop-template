@@ -24,10 +24,18 @@ Khi mở ứng dụng trực tuyến, hệ thống có thể tự chạy ảnh m
 {{% notice info %}}
 **Bản demo và tài liệu thực hành**
 <br>• **Live Web App (CloudFront OAC):** [https://de8jw87y3dcyx.cloudfront.net](https://de8jw87y3dcyx.cloudfront.net)
+<br>• **Ảnh mẫu Việt Nam** · [Tải ảnh vệ tinh Hoàng Liên, Sa Pa (.tif, 11,91 MiB)](https://raw.githubusercontent.com/toane54111/Wirefire_Detect/main/aws-serverless-deploy/sample_data/VN_HoangLien_SaPa_20240306_S2L2A.tif)
 <br>• **HTTP API Endpoint (`ap-southeast-1`):** `https://hzvklrur5j.execute-api.ap-southeast-1.amazonaws.com`
 <br>• **Mã nguồn GitHub:** [Wirefire_Detect / aws-serverless-deploy](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 <br>• **AWS Pricing Calculator (Công khai):** [FCAJ Wildfire Serverless Platform Estimate](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) · [budget_estimation.pdf](/attachments/budget_estimation.pdf)
 {{% /notice %}}
+
+#### Thử nhanh với ảnh Hoàng Liên
+
+1. Tải ảnh Hoàng Liên ở trên về máy, sau đó mở **Live Web App**.
+2. Trong **Phân tích ảnh**, tìm **Nguồn ảnh** và chọn **Upload ảnh .tif của bạn**. Ảnh Hoàng Liên nằm ngoài danh sách bốn ảnh mẫu.
+3. Bấm **Chọn file .tif**, chọn tệp vừa tải rồi bấm **Upload lên S3 & Phân tích** một lần.
+4. Chờ bản đồ hiển thị vùng nghi cháy và xem diện tích ước tính. Trong lần thử của nhóm, U-Net cho kết quả **252,60 ha**. Xem thêm kết quả của cả ba phương pháp ở [mục 5.6, bước 3](5.6-monitoring-testing/#bước-3-phân-tích-ảnh-hoàng-liên-tại-việt-nam).
 
 #### Nội dung chi tiết (7 phần)
 

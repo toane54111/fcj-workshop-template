@@ -211,7 +211,11 @@ Trong CloudWatch, tìm `InferenceLatencyMs`, `BurnedAreaHectares`, `ProcessedJob
 
 ### Bước 3. Phân tích ảnh Hoàng Liên tại Việt Nam
 
-Dùng tệp GeoTIFF 12 kênh ngày **06/03/2024** có sẵn trong kho mã nguồn. Đây là ảnh tải lên riêng, nằm ngoài danh sách bốn ảnh mẫu trên giao diện. Chỉ tải lên một lần rồi chạy lại `Get-WildfireResult -JobId $vnId` đến khi hoàn tất.
+[Tải ảnh Hoàng Liên, Sa Pa (.tif, 11,91 MiB)](https://raw.githubusercontent.com/toane54111/Wirefire_Detect/main/aws-serverless-deploy/sample_data/VN_HoangLien_SaPa_20240306_S2L2A.tif) · GeoTIFF Sentinel-2 L2A 12 kênh, chụp ngày **06/03/2024**.
+
+**Thử trên web.** Mở [bản demo](https://de8jw87y3dcyx.cloudfront.net). Trong **Phân tích ảnh**, chọn **Nguồn ảnh** → **Upload ảnh .tif của bạn** → **Chọn file .tif**. Chọn tệp vừa tải, bấm **Upload lên S3 & Phân tích** một lần rồi chờ kết quả trên bản đồ.
+
+**Kiểm thử trên AWS của bạn bằng PowerShell.** Nếu đã tải mã nguồn ở mục 5.2, bạn đã có cùng tệp trong `sample_data/`. Chạy `Send-WildfireImage` một lần. Nếu tác vụ đang xử lý, chỉ chạy lại `Get-WildfireResult -JobId $vnId` để xem trạng thái.
 
 ```powershell
 $vnId = Send-WildfireImage ".\sample_data\VN_HoangLien_SaPa_20240306_S2L2A.tif"

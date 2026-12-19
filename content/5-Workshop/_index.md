@@ -24,10 +24,18 @@ Opening the live application can start a sample job and send a test notification
 {{% notice info %}}
 **Demo and workshop resources**
 <br>• **Live Web App (CloudFront OAC):** [https://de8jw87y3dcyx.cloudfront.net](https://de8jw87y3dcyx.cloudfront.net)
+<br>• **Sample from Vietnam** · [Download the Hoàng Liên, Sa Pa satellite image (.tif, 11.91 MiB)](https://raw.githubusercontent.com/toane54111/Wirefire_Detect/main/aws-serverless-deploy/sample_data/VN_HoangLien_SaPa_20240306_S2L2A.tif)
 <br>• **HTTP API Endpoint (`ap-southeast-1`):** `https://hzvklrur5j.execute-api.ap-southeast-1.amazonaws.com`
 <br>• **GitHub Repository:** [Wirefire_Detect / aws-serverless-deploy](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 <br>• **AWS Pricing Calculator (Public):** [FCAJ Wildfire Serverless Platform Estimate](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) · [budget_estimation.pdf](/attachments/budget_estimation.pdf)
 {{% /notice %}}
+
+#### Try the Hoàng Liên image
+
+1. Download the Hoàng Liên image above, then open the **Live Web App**.
+2. In **Analysis**, go to **Image source** and select **Upload your own .tif**. Hoàng Liên is separate from the four built-in samples.
+3. Click **Choose a .tif file**, select the downloaded file, then click **Upload to S3 & Analyze** once.
+4. Wait for the map to show the predicted burn area and check the estimate. In our test, U-Net estimated **252.60 ha**. See [section 5.6, step 3](5.6-monitoring-testing/#step-3-analyze-the-hoàng-liên-scene-from-vietnam) for results from all three methods.
 
 #### Workshop Contents (7 Modules)
 

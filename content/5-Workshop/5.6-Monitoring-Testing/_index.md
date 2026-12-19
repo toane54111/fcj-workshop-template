@@ -211,7 +211,11 @@ In CloudWatch, look for `InferenceLatencyMs`, `BurnedAreaHectares`, `ProcessedJo
 
 ### Step 3. Analyze the Hoàng Liên scene from Vietnam
 
-Use the bundled 12-band GeoTIFF from **6 March 2024**. It is a separate upload, outside the four-scene menu. Run the upload once, then repeat `Get-WildfireResult -JobId $vnId` until it finishes.
+[Download the Hoàng Liên, Sa Pa image (.tif, 11.91 MiB)](https://raw.githubusercontent.com/toane54111/Wirefire_Detect/main/aws-serverless-deploy/sample_data/VN_HoangLien_SaPa_20240306_S2L2A.tif) · A 12-band Sentinel-2 L2A GeoTIFF captured on **6 March 2024**.
+
+**Try the web demo.** Open the [live application](https://de8jw87y3dcyx.cloudfront.net). In **Analysis**, select **Image source** → **Upload your own .tif** → **Choose a .tif file**. Select the downloaded file, click **Upload to S3 & Analyze** once and wait for the map to show the results.
+
+**Test your own AWS deployment with PowerShell.** If you cloned the repository in section 5.2, the same file is already in `sample_data/`. Run `Send-WildfireImage` once. While the job is running, repeat only `Get-WildfireResult -JobId $vnId` to check its status.
 
 ```powershell
 $vnId = Send-WildfireImage ".\sample_data\VN_HoangLien_SaPa_20240306_S2L2A.tif"
