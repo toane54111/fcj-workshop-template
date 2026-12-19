@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 3.2. </b> "
 ---
 
-## Tải GeoTIFF trực tiếp lên S3 và phân phối giao diện qua CloudFront
+## Dùng S3 Presigned URL để tải ảnh vệ tinh 58,36 MB khi API Gateway chỉ nhận 10 MB
 
-> **AWS Study Group** · Hai bài của Trần Văn Tưởng · [Xem bài 1](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375318319899793/) · [Xem bài 2](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375213479910277/)
+> **Trần Văn Tưởng** · [Bài gốc trên AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375213479910277/)
 >
 > **Mã nguồn minh họa:** [toane54111/Wirefire_Detect (aws-serverless-deploy)](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
@@ -18,9 +18,9 @@ pre: " <b> 3.2. </b> "
 
 ### 1. Bài toán thực tế khi đưa ứng dụng AI xử lý tệp lớn lên Cloud
 
-Một cảnh ảnh vệ tinh **Sentinel-2 L2A 12 kênh phổ** (`.tif`) có dung lượng trung bình **7–60 MB**, thậm chí lớn hơn. Nếu đẩy trực tiếp tệp nhị phân qua **Amazon API Gateway (HTTP API v2)** vào **AWS Lambda**:
-* Hệ thống sẽ chạm ngay giới hạn cứng **10 MB payload của API Gateway** và **6 MB của AWS Lambda đồng bộ** (`HTTP 413 Payload Too Large`).
-* Gây nghẽn kết nối và tốn thời gian chạy Lambda không cần thiết ở tầng API.
+Với tệp GeoTIFF hiển thị **58,36 MB** trên giao diện, trình duyệt chỉ gửi khoảng 100 byte JSON đến `POST /upload-url` để khai báo tên tệp và mô hình. Lambda tạo `job_id` và trả về URL ký sẵn. Trình duyệt dùng URL này để gửi toàn bộ ảnh thẳng đến S3.
+
+Nhờ tách hai bước này, tệp ảnh không đi qua HTTP API có giới hạn 10 MB hay lượt gọi Lambda đồng bộ có giới hạn 6 MB. Khi thanh tiến độ đạt 100%, trình duyệt vẫn cần chờ S3 xác nhận PUT thành công. Tác vụ phân vùng ảnh hoàn tất sau đó.
 
 Ở chiều ngược lại, nếu host giao diện **Web SPA** bằng **S3 Static Website Hosting** công khai toàn bộ bucket, người dùng bên ngoài có thể truy cập thẳng endpoint S3 (chỉ hỗ trợ HTTP, thiếu cache Edge Location và làm lộ bề mặt tấn công).
 
@@ -118,5 +118,9 @@ CORS giới hạn quyền đọc phản hồi của trình duyệt theo origin. 
 | **Truy cập SPA qua CloudFront HTTPS** | `https://de8jw87y3dcyx.cloudfront.net/` (`index.html`, `config.js`) | **`HTTP 200 OK`** (HTTPS tự động, cache Edge) |
 | **Truy cập trực tiếp S3 Frontend URL** | Truy cập thẳng endpoint S3 `frontend-bucket` | **`HTTP 403 Forbidden (AccessDenied)`** |
 | **Direct Presigned PUT (`EMSR214`)** | GeoTIFF 12 kênh **`24.08 MiB`** (`s3.ap-southeast-1.amazonaws.com`) | **Thành công trong `11.32s`**, không 307 Redirect |
-| **Direct Presigned PUT (cảnh lớn)** | GeoTIFF 12 kênh **`58.36 MiB`** (`1527 × 1127 px`) | **Thành công**, vượt trần 10 MB API Gateway |
+| **Direct Presigned PUT (cảnh lớn)** | GeoTIFF 12 kênh **`58.36 MiB`** (`1527 × 1127 px`) | **Thành công**, gửi thẳng tới S3 |
 | **Kiểm soát CORS Production** | Header `Access-Control-Allow-Origin` trên HTTP API v2 | Khóa duy nhất origin CloudFront, không dùng `*` |
+
+Giao diện và bài Facebook ghi “MB”. Mã giao diện chia số byte cho 1.048.576 nên bảng trên dùng đơn vị MiB. Chẳng hạn, ảnh EMSR214 có 25.250.378 byte, tương đương 24,08 MiB.
+
+Thời gian **11,32 giây** chỉ tính lần tải EMSR214 lên S3. Nhóm thử ảnh 58,36 MiB trong một lần khác. Nếu kết nối thường ngắt khi gần tải xong, có thể dùng multipart upload để chỉ gửi lại phần bị gián đoạn.

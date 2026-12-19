@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-## Chi phí xử lý 100 ảnh mỗi tháng và 5 bài học khi triển khai trên AWS
+## Vì sao CloudWatch và CloudFront chiếm 85% dự toán của một ứng dụng AI chạy trên Lambda?
 
-> **AWS Study Group** · Hai bài của Trần Văn Tưởng · [Xem bài 1](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375318319899793/) · [Xem bài 2](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375213479910277/)
+> **Trần Văn Tưởng** · [Bài gốc trên AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375318319899793/)
 >
 > **Dự toán công khai:** [AWS Pricing Calculator ($3.20/tháng)](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) · **Mã nguồn:** [toane54111/Wirefire_Detect](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
@@ -25,7 +25,9 @@ Nhóm dự toán 100 ảnh Sentinel-2 mỗi tháng tại Singapore, trung bình 
 | **EC2 GPU chạy liên tục** | `g4dn.xlarge` + NAT Gateway + RDS | Khoảng 440–485 USD | Chi phí tham khảo cho cấu hình giả định |
 | **Serverless Scale-to-Zero (List Price)** | [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) (100 cảnh/tháng + 1 GB dự phòng S3/ECR/DDB) | **$3.20 / tháng** (`$38.40 / năm`) | Không EC2, không NAT Gateway (`$0`), không RDS idle |
 
-CloudWatch (1,47 USD) và CloudFront (1,26 USD) chiếm 2,73 USD trong tổng dự toán 3,20 USD/tháng. Mức phí trên hóa đơn còn phụ thuộc vào lưu lượng, dung lượng lưu trữ, số lần thử lại và ưu đãi của tài khoản. [Xem bản PDF dự toán](/attachments/budget_estimation.pdf).
+Với 100 ảnh mỗi tháng, CloudWatch (1,47 USD) và CloudFront (1,26 USD) chiếm **2,73 / 3,20 USD, tương đương 85,3%**. Phần còn lại là 0,47 USD. [Bản dự toán ngày 01/12/2026](/attachments/budget_estimation.pdf) dùng giả định 10 GB truyền ra và 50.000 yêu cầu HTTPS cho giao diện. Trình duyệt tải ảnh đầu vào trực tiếp lên S3 nên cần đối chiếu lưu lượng giao diện với số liệu thực tế trước khi điều chỉnh dự toán.
+
+Tại thời điểm chụp AWS Budgets, chi phí đã ghi nhận là 0,00 USD và dự báo cả tháng là 0,15 USD. Con số dự báo dựa trên mức dùng của tài khoản trong kỳ. Mức 3,20 USD ở trên là dự toán cho khối lượng công việc nhóm nhập vào Calculator.
 
 ---
 
@@ -33,7 +35,7 @@ CloudWatch (1,47 USD) và CloudFront (1,26 USD) chiếm 2,73 USD trong tổng d�
 
 #### Trụ cột 1 — Kiểm soát lưu lượng & Thời gian tính toán (Compute & Traffic Guardrails)
 * **Bước (1) — Chặn tràn request ngay tại cửa ngõ:** Bật **API Gateway Stage Throttling** (`10 req/s`, `burst=20`) và đẩy mọi tác vụ nặng sang hàng đợi bất đồng bộ.
-* **Bước 2.** Đặt `MaximumConcurrency=2` cho nguồn SQS để giới hạn số lần gọi worker đồng thời. Tăng bước trượt và tối ưu ONNX Runtime giúp rút ngắn thời gian xử lý. Khi tính chi phí Lambda, nhóm kiểm tra bộ nhớ cấu hình và `Billed Duration`.
+* **Bước 2.** Đặt `MaximumConcurrency=2` cho nguồn SQS để giới hạn số lần gọi worker đồng thời. Tăng bước trượt và tối ưu ONNX Runtime giúp rút ngắn thời gian xử lý. Khi tính chi phí Lambda, nhóm kiểm tra bộ nhớ cấu hình và `Billed Duration`. Thông số `maxReceiveCount` của SQS quy định số lần nhận một tin nhắn trước khi chuyển vào DLQ.
 
 #### Trụ cột 2 — Tự động dọn dẹp vòng đời lưu trữ (Zero Storage Bloat)
 Áp dụng chính sách vòng đời đồng bộ trên toàn bộ 4 dịch vụ lưu trữ để dữ liệu tạm không bao giờ tích tụ âm thầm:
@@ -64,7 +66,7 @@ CloudWatch (1,47 USD) và CloudFront (1,26 USD) chiếm 2,73 USD trong tổng d�
 #### Trụ cột 3 — Cách ly lỗi (DLQ) & Cảnh báo Vận hành / Ngân sách thời gian thực
 * **Bước (3) — Cô lập lỗi không lặp vô hạn:** Ảnh sai định dạng (ví dụ ảnh 3 kênh thay vì 12 kênh Sentinel-2) bị từ chối trong `0.20s`, phát metric `InvalidImageCount` (kiểm tra `receive_count == 1` chống đếm trùng) và đẩy vào **Amazon SQS DLQ** (`wildfire-inference-dlq`).
 * **Bước (4) & (5) — Cảnh báo vận hành tự động:** **CloudWatch Alarms** (`WildfireInferenceDLQNotEmpty`, `WildfireWorkerErrors`) gửi email cảnh báo tức thời qua **Amazon SNS** (`wildfire-ops-alarm-topic`) tới đội vận hành.
-* **Bước 6.** AWS Budgets gửi email khi chi phí đạt 80% ngân sách tháng 5 USD. Ngưỡng cảnh báo là 4 USD. Tài nguyên vẫn tiếp tục hoạt động sau cảnh báo.
+* **Bước 6.** AWS Budgets gửi email khi chi phí thực tế vượt 80% ngân sách 5 USD/tháng, tức 4 USD. Dữ liệu chi phí có độ trễ và các tài nguyên vẫn tiếp tục chạy sau khi có cảnh báo.
 
 ---
 

@@ -22,12 +22,18 @@ The browser uploads GeoTIFFs directly to S3 using presigned URLs. SQS queues the
 * **Live Demo (Amazon CloudFront + Private S3 OAC):** https://de8jw87y3dcyx.cloudfront.net
 * **GitHub Source Repository:** https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy
 
-#### Team Members & Responsibilities (2 Members)
+#### Team contributions by work area
 
-| Member | Contact | Key Responsibilities |
+| Work area | Trần Quang Toản | Trần Văn Tưởng |
 | :--- | :--- | :--- |
-| **Trần Quang Toản** | `tranquangtoandalat@gmail.com` | ONNX Runtime model conversion & CPU latency optimization (`stride=240`, `ORT_ENABLE_ALL`, `batch_size=4`), PyTorch-free geospatial inference core (`inference_core.py`), Docker Lambda Worker Container & ECR packaging, API Handler (`api_handler.py`), official `draw.io` AWS4 diagram, E2E verification & Vietnam Sentinel-2 validation. |
-| **Trần Văn Tưởng** | `23110170@student.hcmute.edu.vn` | AWS Cloud & **Amazon CloudFront + OAC** provisioning (`ap-southeast-1`), least-privilege **IAM** policies, S3 CORS/Lifecycle, SQS/DLQ, DynamoDB TTL, SNS Alert/Ops setup, CloudWatch Metrics/Alarms monitoring, Web GIS Frontend integration testing, **AWS Pricing Calculator** modeling & bilingual Workshop documentation. |
+| **Image processing and visualization** | Prepared Sentinel-2 scenes, exported U-Net and UPerNet to ONNX and optimized tiling and CPU inference. | Built the map interface for comparing the original image with each model’s mask and reviewing burn area estimates and clusters. |
+| **Uploads and results** | Implemented the API that creates jobs, signs S3 upload URLs and returns status and result links by `job_id`. | Connected the browser to the API, displayed upload progress and results, and configured CORS. |
+| **AWS deployment** | Packaged the worker with Docker, pushed the image to ECR, configured Lambda and resolved initialization, memory and S3 redirect issues. | Configured IAM, S3, CloudFront OAC, SQS, the dead-letter queue and DynamoDB. Set up CloudWatch monitoring and SNS notifications. |
+| **Testing and documentation** | Measured Lambda processing times, traced results by job ID, drew the architecture in draw.io and reviewed the lab commands. | Cross-checked the web interface against the AWS console, captured screenshots, prepared the cost estimate and documented deployment. |
+
+Both members checked the three scenarios in [section 5.6](../5-workshop/5.6-monitoring-testing/). For each image, the team compared the web result with the job status, SNS notification or dead-letter queue record.
+
+Team contacts are `tranquangtoandalat@gmail.com` (Toản) and `23110170@student.hcmute.edu.vn` (Tưởng).
 
 ---
 
@@ -98,7 +104,7 @@ The table reports worker processing time. The optimized configuration uses `stri
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
 | `EMSR239_AOI01_01` (Cold / Warm — Large Fire) | `7.2 MB` (`656×647`) | `56.1s` / `35.0s` | **`11.9s` / `11.3s`** | **3.11× – 4.70×** | `1,495 MB` / `3,008 MB` | `1,187.90 ha` / `1,148.51 ha` (V3 `1,113.15 ha`) | **Sent (`True`)** |
 | `EMSR214_AOI06_04` (Direct S3 PUT — Non-Fire) | `24.08 MiB` (`1184×1137`) | `113.5s` | **`31.6s`** | **3.59×** | `1,627 MB` / `3,008 MB` | `7.34 ha` / `0.00 ha` (V3 false positive `309.93 ha`) | **Suppressed (`False`)** |
-| Large Custom Scene (`1527×1127`) | `58.36 MB` | `138.7s` | **`44.6s`** | **3.11×** | `1,676 MB` / `3,008 MB` | `13,642.37 ha` (`+0.04%` delta vs. `stride=128`) | **Sent (`True`)** |
+| Large Custom Scene (`1527×1127`) | `58.36 MiB` | `138.7s` | **`44.6s`** | **3.11×** | `1,676 MB` / `3,008 MB` | `13,642.37 ha` (`+0.04%` delta vs. `stride=128`) | **Sent (`True`)** |
 | **Hoang Lien National Park, Sa Pa (`03/2024`)** *(Real Vietnam scene from AWS Open Data)* | `11.91 MB` (`646×645`) | — | **`~12s`** (`5.7s` local) | — | `~1,500 MB` | `252.60 ha` / `214.96 ha` (V3 `105.30 ha`) | **Sent (`True`)** |
 | `invalid_3band_corrupted.tif` (Corrupted 3-band) | `0.21 MB` | — | **`0.20s`** | — | — | Rejected (`ValidationError`), emits `InvalidImageCount` | **DLQ / Alarm** |
 

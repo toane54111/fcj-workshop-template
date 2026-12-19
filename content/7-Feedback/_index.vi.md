@@ -12,9 +12,9 @@ pre: " <b> 7. </b> "
 
 Các bài thực hành trên AWS Study Group giúp tôi làm quen với từng dịch vụ. Khi triển khai workshop, tôi có dịp kết hợp những kiến thức này để xử lý một bài toán cụ thể.
 
-#### 2. Sự định hướng của mentor & đội ngũ điều phối
+#### 2. Hỗ trợ từ đội ngũ admin
 
-Phần hướng dẫn của mentor giúp tôi chú ý hơn đến việc cấp quyền IAM theo nhu cầu, đặt cảnh báo chi phí và dọn dẹp tài nguyên sau mỗi bài thực hành.
+Qua hướng dẫn của các admin, tôi chú ý hơn đến việc cấp quyền IAM vừa đủ, đặt cảnh báo chi phí và dọn dẹp tài nguyên sau mỗi bài thực hành.
 
 #### 3. Sự gắn kết giữa chuyên ngành và thực tiễn Cloud AI
 

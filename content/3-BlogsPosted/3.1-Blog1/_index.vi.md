@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 ## Từ 113,5 giây xuống 31,6 giây cho một ảnh vệ tinh
 
-> **AWS Study Group** · [Bài của Trần Quang Toản](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375215703243388/)
+> **Trần Quang Toản** · [Bài gốc trên AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375215703243388/)
 
 ![Blog 1 ONNX Lambda Architecture](/images/3-BlogsPosted/blog1_onnx_lambda_architecture.png)
 

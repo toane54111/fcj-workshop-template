@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 3.2. </b> "
 ---
 
-## Direct GeoTIFF uploads to S3 and frontend delivery through CloudFront
+## Uploading a 58.36 MB satellite image with an S3 presigned URL despite the 10 MB API Gateway limit
 
-> **AWS Study Group** · Posts by Trần Văn Tưởng · [Post 1](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375318319899793/) · [Post 2](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375213479910277/)
+> **Trần Văn Tưởng** · [Original AWS Study Group post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375213479910277/)
 >
 > **Source Code:** [toane54111/Wirefire_Detect (aws-serverless-deploy)](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
@@ -18,9 +18,9 @@ pre: " <b> 3.2. </b> "
 
 ### 1. The Large-Payload & Static Hosting Problem on Serverless AWS
 
-Multispectral **12-band Sentinel-2 L2A GeoTIFFs** routinely measure **7–60+ MB**. Routing those binary rasters directly through **Amazon API Gateway (HTTP API v2)** into **AWS Lambda** runs straight into hard limits:
-* **10 MB API Gateway payload cap** and **6 MB synchronous Lambda payload cap** (`HTTP 413 Payload Too Large`).
-* Unnecessary API compute latency and wasted HTTP connection time during large uploads.
+For the GeoTIFF shown as **58.36 MB** in the interface, the browser sent about 100 bytes of JSON to `POST /upload-url` with the filename and model selection. Lambda created a `job_id` and returned a presigned URL. The browser then sent the image directly to S3.
+
+This separation keeps the image outside the 10 MB HTTP API payload limit and the 6 MB synchronous Lambda request limit. At 100% upload progress, the browser still has to wait for a successful S3 PUT response. Image processing finishes later.
 
 On the frontend delivery side, exposing an S3 bucket via public **S3 Static Website Hosting** leaks direct bucket endpoints over plain HTTP, lacks global edge caching, and widens the attack surface.
 
@@ -118,5 +118,9 @@ CORS limits which origins can read responses in a browser. A public API still ne
 | **CloudFront HTTPS Delivery** | `https://de8jw87y3dcyx.cloudfront.net/` (`index.html`, `config.js`) | **`HTTP 200 OK`** (automatic HTTPS + edge caching) |
 | **Direct S3 Frontend Access** | Direct request to `frontend-bucket` S3 endpoint | **`HTTP 403 Forbidden (AccessDenied)`** |
 | **Direct Presigned PUT (`EMSR214`)** | 12-band GeoTIFF **`24.08 MiB`** (`s3.ap-southeast-1.amazonaws.com`) | **Successful upload in `11.32s`**, zero 307 Redirects |
-| **Direct Presigned PUT (Large Scene)** | 12-band GeoTIFF **`58.36 MiB`** (`1527 × 1127 px`) | **Successful upload**, bypassing API Gateway 10 MB cap |
+| **Direct Presigned PUT (Large Scene)** | 12-band GeoTIFF **`58.36 MiB`** (`1527 × 1127 px`) | **Successful upload**, sent directly to S3 |
 | **Production CORS Enforcement** | `Access-Control-Allow-Origin` on HTTP API v2 | Strictly locked to CloudFront origin (no wildcard `*`) |
+
+The interface and the Facebook post label file sizes as “MB”. The interface divides the byte count by 1,048,576, so the table uses MiB. For example, the EMSR214 file contains 25,250,378 bytes, or 24.08 MiB.
+
+The **11.32 seconds** measured only the EMSR214 upload to S3. The 58.36 MiB scene was a separate test. If connections often fail near the end of a transfer, multipart upload lets the client retry individual parts.

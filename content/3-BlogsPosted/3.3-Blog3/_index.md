@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-## The cost of processing 100 scenes per month and five AWS deployment lessons
+## Why do CloudWatch and CloudFront account for 85% of a Lambda AI application’s estimated cost?
 
-> **AWS Study Group** · Posts by Trần Văn Tưởng · [Post 1](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375318319899793/) · [Post 2](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375213479910277/)
+> **Trần Văn Tưởng** · [Original AWS Study Group post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375318319899793/)
 >
 > **Public Estimate:** [AWS Pricing Calculator ($3.20/month)](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) · **Source Code:** [toane54111/Wirefire_Detect](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
@@ -25,7 +25,9 @@ We estimated 100 Sentinel-2 scenes per month in Singapore, averaging 15 seconds 
 | **Always-on EC2 GPU** | `g4dn.xlarge` + NAT Gateway + RDS | About USD 440–485 | Illustrative monthly cost for the assumed configuration |
 | **Serverless Scale-to-Zero (List Price)** | [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) (100 scenes/mo + 1 GB headroom on S3/ECR/DDB) | **$3.20 / month** (`$38.40 / year`) | Zero EC2, zero NAT Gateway (`$0`), zero idle RDS |
 
-CloudWatch (USD 1.47) and CloudFront (USD 1.26) account for USD 2.73 of the USD 3.20 monthly estimate. Actual charges depend on traffic, storage, retries and account benefits. [View the estimate PDF](/attachments/budget_estimation.pdf).
+At 100 scenes per month, CloudWatch (USD 1.47) and CloudFront (USD 1.26) account for **USD 2.73 of USD 3.20, or 85.3%**. The remaining services total USD 0.47. The [December 1 estimate](/attachments/budget_estimation.pdf) assumes 10 GB of outbound traffic and 50,000 HTTPS requests for the frontend. Since images go directly to S3, actual frontend traffic is worth checking against that assumption.
+
+At the time of the AWS Budgets screenshot, the account showed USD 0.00 incurred and a USD 0.15 forecast for the month. The forecast reflected account usage during that period. The USD 3.20 estimate used the workload we entered in AWS Pricing Calculator.
 
 ---
 
@@ -33,7 +35,7 @@ CloudWatch (USD 1.47) and CloudFront (USD 1.26) account for USD 2.73 of the USD 
 
 #### Pillar 1 — Compute & Traffic Guardrails (Zero Idle Cost)
 * **Step (1) — Ingress Rate Limiting:** **HTTP API Gateway** enforces Stage Throttling (`10 req/s`, `burst=20`) to block abusive traffic before heavy workloads reach the queue.
-* **Step 2.** Set `MaximumConcurrency=2` on the SQS event source mapping to limit concurrent worker invocations. Adjusting the stride and ONNX Runtime settings shortened processing. We use configured memory and `Billed Duration` to estimate Lambda costs.
+* **Step 2.** Set `MaximumConcurrency=2` on the SQS event source mapping to limit concurrent worker invocations. Adjusting the stride and ONNX Runtime settings shortened processing. We use configured memory and `Billed Duration` to estimate Lambda costs. The separate SQS setting `maxReceiveCount` controls how many times a message can be received before moving to the DLQ.
 
 #### Pillar 2 — Automated Storage Lifecycle & Retention (Zero Storage Bloat)
 Synchronized cleanup policies across all 4 storage layers prevent silent bill creep:
@@ -64,7 +66,7 @@ Synchronized cleanup policies across all 4 storage layers prevent silent bill cr
 #### Pillar 3 — Fault Isolation (DLQ) & Real-Time Ops / Budget Monitoring
 * **Step (3) — Poison-Pill Isolation:** Corrupted or 3-band inputs fail validation in `0.20s`, emit `InvalidImageCount` (guarded by `receive_count == 1` against retry double-counting), and isolate into **Amazon SQS DLQ** (`wildfire-inference-dlq`) instead of burning Lambda retries forever.
 * **Steps (4) & (5) — Automated Ops Alerts:** **CloudWatch Alarms** (`WildfireInferenceDLQNotEmpty`, `WildfireWorkerErrors`) publish immediate alerts via **Amazon SNS** (`wildfire-ops-alarm-topic`) to the operations email inbox.
-* **Step 6.** AWS Budgets emails the team at 80% of the USD 5 monthly budget. The USD 4 threshold triggers a notification. Resources continue to run.
+* **Step 6.** AWS Budgets emails the team when actual spending exceeds 80% of the USD 5 monthly budget, a threshold of USD 4. Billing data can lag and resources continue to run after the alert.
 
 ---
 

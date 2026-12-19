@@ -12,9 +12,9 @@ pre: " <b> 7. </b> "
 
 The AWS Study Group labs introduced individual services. The workshop gave me a chance to use them together to solve a specific problem.
 
-#### 2. Mentorship & Program Coordination
+#### 2. Support from the admin team
 
-The mentors helped me pay closer attention to granting only the IAM permissions needed, setting cost alerts and cleaning up resources after each lab.
+The admin team’s guidance helped me limit IAM permissions to what each task required, set cost alerts and clean up resources after each lab.
 
 #### 3. Alignment Between Academic Major and Cloud Engineering
 

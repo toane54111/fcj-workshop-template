@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 ## From 113.5 to 31.6 seconds for one satellite scene
 
-> **AWS Study Group** · [Post by Trần Quang Toản](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375215703243388/)
+> **Trần Quang Toản** · [Original AWS Study Group post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375215703243388/)
 
 ![Blog 1 ONNX Lambda Architecture](/images/3-BlogsPosted/blog1_onnx_lambda_architecture.png)
 

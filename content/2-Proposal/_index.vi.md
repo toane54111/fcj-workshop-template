@@ -22,12 +22,18 @@ Trình duyệt tải GeoTIFF trực tiếp lên S3 bằng URL ký sẵn. SQS chu
 * **Live Demo (Amazon CloudFront + Private S3 OAC):** https://de8jw87y3dcyx.cloudfront.net
 * **Mã nguồn triển khai AWS (GitHub):** https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy
 
-#### Phân công nhóm thực hiện (2 thành viên)
+#### Phân công theo từng phần của workshop
 
-| Thành viên | Thông tin liên hệ | Phạm vi phụ trách chính |
+| Hạng mục | Trần Quang Toản | Trần Văn Tưởng |
 | :--- | :--- | :--- |
-| **Trần Quang Toản** | `tranquangtoandalat@gmail.com` | Chuyển đổi & tối ưu mô hình AI sang ONNX Runtime (`stride=240`, `ORT_ENABLE_ALL`, `batch_size=4`), xây dựng lõi suy luận địa không gian không PyTorch (`inference_core.py`), đóng gói Docker Lambda Worker Container & ECR, phát triển API Handler (`api_handler.py`), thiết kế sơ đồ kiến trúc AWS4 (`draw.io`), kiểm thử E2E & kiểm chứng ảnh Sentinel-2 Việt Nam. |
-| **Trần Văn Tưởng** | `23110170@student.hcmute.edu.vn` | Khởi tạo & vận hành hạ tầng AWS Cloud (`ap-southeast-1`) và **Amazon CloudFront + OAC**, thiết lập bảo mật **IAM Least-Privilege**, S3 CORS/Lifecycle, SQS/DLQ, DynamoDB TTL, SNS Alert/Ops, giám sát CloudWatch Metrics/Alarms, hoàn thiện Web GIS Frontend & kiểm thử chéo, lập dự toán **AWS Pricing Calculator** và tài liệu hóa Workshop. |
+| **Xử lý và hiển thị ảnh** | Chuẩn bị ảnh Sentinel-2, chuyển U-Net và UPerNet sang ONNX, tối ưu cách chia ảnh và chạy suy luận trên CPU. | Xây dựng giao diện bản đồ để so sánh ảnh gốc với mặt nạ của từng mô hình, xem diện tích và các cụm nghi cháy. |
+| **Tải ảnh và nhận kết quả** | Viết API tạo tác vụ, ký URL tải ảnh lên S3 và trả về trạng thái, đường dẫn kết quả theo `job_id`. | Tích hợp API vào giao diện, hiển thị tiến độ tải ảnh và kết quả xử lý, cấu hình CORS cho trình duyệt. |
+| **Triển khai trên AWS** | Đóng gói worker bằng Docker, đẩy image lên ECR, cấu hình Lambda và xử lý lỗi khởi tạo, bộ nhớ và chuyển hướng S3. | Cấu hình IAM, S3, CloudFront OAC, SQS, DLQ và DynamoDB. Thiết lập giám sát bằng CloudWatch và thông báo qua SNS. |
+| **Kiểm thử và tài liệu** | Đo thời gian xử lý trên Lambda, đối chiếu kết quả theo mã tác vụ, vẽ sơ đồ draw.io và rà lại các lệnh trong bài thực hành. | Kiểm thử chéo trên giao diện và AWS Console, thu thập ảnh minh chứng, lập dự toán và hoàn thiện hướng dẫn triển khai. |
+
+Cả hai cùng kiểm tra ba tình huống trong [mục 5.6](../5-workshop/5.6-monitoring-testing/). Với mỗi ảnh, nhóm đối chiếu kết quả trên giao diện với trạng thái tác vụ, thông báo SNS hoặc bản ghi lỗi trong DLQ.
+
+Liên hệ nhóm qua `tranquangtoandalat@gmail.com` (Toản) và `23110170@student.hcmute.edu.vn` (Tưởng).
 
 ---
 
@@ -98,7 +104,7 @@ Bảng dưới dùng thời gian xử lý ảnh của worker. Cấu hình sau t�
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
 | `EMSR239_AOI01_01` (Cold / Warm — Cháy lớn) | `7.2 MB` (`656×647`) | `56.1s` / `35.0s` | **`11.9s` / `11.3s`** | **3.11× – 4.70×** | `1,495 MB` / `3,008 MB` | `1,187.90 ha` / `1,148.51 ha` (V3 `1,113.15 ha`) | **Có (`True`)** |
 | `EMSR214_AOI06_04` (Direct S3 PUT — Không cháy) | `24.08 MiB` (`1184×1137`) | `113.5s` | **`31.6s`** | **3.59×** | `1,627 MB` / `3,008 MB` | `7.34 ha` / `0.00 ha` (V3 báo giả `309.93 ha`) | **Không (`False`)** |
-| Ảnh thực nghiệm lớn (`1527×1127`) | `58.36 MB` | `138.7s` | **`44.6s`** | **3.11×** | `1,676 MB` / `3,008 MB` | `13,642.37 ha` (sai lệch `+0.04%` so với `stride=128`) | **Có (`True`)** |
+| Ảnh thực nghiệm lớn (`1527×1127`) | `58.36 MiB` | `138.7s` | **`44.6s`** | **3.11×** | `1,676 MB` / `3,008 MB` | `13,642.37 ha` (sai lệch `+0.04%` so với `stride=128`) | **Có (`True`)** |
 | **Hoàng Liên Sơn, Sa Pa, Lào Cai (`03/2024`)** *(Ảnh Việt Nam thực tế từ AWS Open Data)* | `11.91 MB` (`646×645`) | — | **`~12s`** (`5.7s` cục bộ) | — | `~1,500 MB` | `252.60 ha` / `214.96 ha` (V3 `105.30 ha`) | **Có (`True`)** |
 | `invalid_3band_corrupted.tif` (Ảnh lỗi 3 kênh) | `0.21 MB` | — | **`0.20s`** | — | — | Bị chặn với `ValidationError`, ghi `InvalidImageCount` | **Cô lập DLQ** |
 
