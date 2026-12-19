@@ -6,38 +6,60 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-### Personal Reflection & Feedback on First Cloud AI Journey
+### Reflections on my internship
 
-#### 1. Learning & Working Environment
+I am **satisfied** with my internship at First Cloud AI Journey. Our workshop gave me a chance to move an image processing model from my laptop to AWS and follow what happens between an image upload and the moment the results appear on the map.
 
-The office was spacious and well ventilated. The chairs were comfortable, and the desks had enough room for my laptop and notebook. I especially appreciated having a power outlet within reach on days when I used my laptop for the entire lab session.
+#### 1. Learning and working environment
+
+The office was spacious and well ventilated. The chairs were comfortable, and the desks had room for both my laptop and my notebook. I especially appreciated having a power outlet within reach during long lab sessions.
 
 #### 2. Support from the admin team
 
-The admins were always ready to help when I had questions or got stuck during a lab. Their guidance helped me limit IAM permissions to what each task required, set cost alerts and clean up resources after each lab.
+The admins were always ready to answer my questions. One clarification about the Portal was particularly helpful. Since my report already included the event write-ups and photos, I could leave the Event Proof section of the submission form blank.
 
-#### 3. Alignment Between Academic Major and Cloud Engineering
+#### 3. Applying what I learned at university
 
-Working with Sentinel-2 burn scar segmentation taught me how to package a model and track results when moving from a local environment to AWS.
+When studying image processing, I usually focused on how accurately a model could outline a burn scar. Building the application made me think about what happens when someone uploads a valid `.tif` file with only 3 bands and the model needs 12. At that point, the user needs to know what kind of image to choose instead.
 
-#### 4. Key Skills Gained
+#### 4. Explaining test results
 
-* Packaging PyTorch-free AI models via **ONNX Runtime + Amazon ECR + AWS Lambda Containers (AL2023)**.
-* Designing resilient asynchronous event-driven pipelines (Regional S3 Presigned PUT → SQS/DLQ → Lambda → DynamoDB/SNS), securing static SPAs with **CloudFront OAC**, and monitoring with CloudWatch Custom Metrics & Alarms.
-* Performing realistic cloud cost modeling, latency/memory tuning, and writing reproducible bilingual engineering documentation.
+While writing about ONNX on Lambda, I came across two timings for the same run. Image processing took 31.61 seconds, while Lambda reported 32.39 seconds for the entire invocation. Since then, I have taken care to explain what each measurement covers so that readers can compare it with their own results.
+
+#### 5. Working together
+
+One test stood out because the image processed successfully but no alert email arrived. Using the AWS Console screenshots Tưởng sent me, I matched the result on S3 to the DynamoDB record by job ID. The estimated area was 7.34 hectares, below the 10-hectare alert threshold. When we tested several images in a row, sharing the job ID helped us make sure we were looking at the same run.
+
+#### 6. Learning from the community
+
+I appreciated being able to attend community events at the office. During the 90-minute challenge with Kiro, the hardest part for me was describing exactly what the application needed to do. Other participants showed me how to break a request into smaller parts that were easier to test.
 
 ---
 
 ### Overall satisfaction and feedback
 
-I am **satisfied** with the FCAJ internship. The guided sessions and hands-on labs helped me strengthen my AWS skills. The team project gave me a better understanding of the steps from architecture design to testing and cost monitoring.
+**What did you find most satisfying about the internship?**
 
-* **What satisfied you the most during the internship?**
+I became more confident learning a new AWS service on my own. I got into the habit of reading the documentation and trying a small example before applying it to our project.
 
-  I was most pleased that I felt more confident learning a new AWS service on my own. As we prepared the workshop, I got into the habit of reading the documentation and trying a small example before using the service in our project.
-* **What could be improved for future FCAJ cohorts?**
+**What could the program improve for future interns?**
 
-  I think the program could encourage each team to briefly describe one challenge they faced during the workshop and how they solved it. Those examples could give future interns a starting point when they run into a similar problem.
-* **Would you recommend FCAJ to your friends? Why?**
+I would like each team to have a chance to briefly share a problem they encountered during their workshop. I would be particularly interested in what they checked first and which clues led them to the cause.
 
-  Yes. I would recommend FCAJ to students who want to learn AWS through practical exercises and apply what they learn to a project.
+**Would you recommend FCAJ to your friends? Why?**
+
+Yes. I would recommend it to friends who have built a project on their own computer and want to deploy it on AWS. The labs let them try each service individually before combining them in a project.
+
+---
+
+### Suggestions and plans after the internship
+
+**Testing the workshop instructions**
+
+I suggest that teams exchange guides and try one short task, such as uploading a sample image and finding the result on the map. A quick note about where the reader had to stop and ask a question would help the authors see which steps need a clearer explanation.
+
+**What I plan to learn next**
+
+I want to keep studying AWS on my own and try using AWS SAM to automate part of our deployment. I plan to start with the Lambda function that serves the API, then practice recreating and cleaning up the associated resources using a single template.
+
+Thank you to the admins and my fellow interns for sharing their experiences throughout the internship. I especially appreciate the time Tưởng spent with me checking each test case and finishing our documentation.

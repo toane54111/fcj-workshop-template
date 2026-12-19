@@ -6,38 +6,60 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-### Cảm nhận & Đánh giá cá nhân về chương trình First Cloud AI Journey
+### Cảm nhận về kỳ thực tập
+
+Tôi **hài lòng** với kỳ thực tập tại First Cloud AI Journey. Qua workshop của nhóm, tôi có dịp đưa mô hình xử lý ảnh từ máy cá nhân lên AWS và tìm hiểu điều gì xảy ra từ lúc người dùng tải ảnh lên đến khi có kết quả trên bản đồ.
 
 #### 1. Môi trường học tập và làm việc
 
-Không gian làm việc tại văn phòng rộng rãi, thoáng mát. Ghế ngồi thoải mái và bàn đủ rộng để tôi vừa dùng laptop vừa ghi chép. Trong những buổi thực hành kéo dài, tôi thấy việc có sẵn ổ cắm điện gần chỗ ngồi rất tiện vì có thể sạc máy ngay tại bàn.
+Văn phòng rộng rãi, thoáng mát, ghế ngồi thoải mái và bàn đủ rộng để tôi vừa dùng laptop vừa ghi chép. Trong những buổi thực hành kéo dài, tôi thấy tiện nhất là có sẵn ổ cắm điện ngay gần chỗ ngồi.
 
 #### 2. Hỗ trợ từ đội ngũ admin
 
-Các admin luôn sẵn sàng hỗ trợ khi tôi có thắc mắc hoặc gặp khó khăn trong lúc thực hành. Nhờ những hướng dẫn đó, tôi chú ý hơn đến việc cấp quyền IAM vừa đủ, đặt cảnh báo chi phí và dọn dẹp tài nguyên sau mỗi bài thực hành.
+Các admin luôn sẵn sàng hỗ trợ khi tôi có thắc mắc. Tôi thấy phần hướng dẫn nộp bài trên Portal rất hữu ích, nhất là khi được giải thích rằng ảnh và nội dung tham gia sự kiện đã có trong báo cáo thì không cần gửi thêm ở mục Event Proof.
 
-#### 3. Sự gắn kết giữa chuyên ngành và thực tiễn Cloud AI
+#### 3. Áp dụng kiến thức chuyên ngành
 
-Với đề tài phân vùng vết cháy trên ảnh Sentinel-2, tôi học cách đóng gói mô hình và theo dõi kết quả khi chuyển từ môi trường cục bộ lên AWS.
+Khi học xử lý ảnh, tôi thường quan tâm đến việc mô hình khoanh vùng vết cháy chính xác đến đâu. Khi làm ứng dụng, tôi còn phải nghĩ đến những tình huống như người dùng tải lên đúng định dạng `.tif` nhưng ảnh chỉ có 3 kênh trong khi mô hình cần 12 kênh. Lúc đó, điều người dùng cần biết là nên chọn lại ảnh nào.
 
-#### 4. Kỹ năng phát triển được sau kỳ thực tập
+#### 4. Kỹ năng trình bày kết quả
 
-* Thành thạo quy trình đóng gói AI bằng Docker/ECR + AWS Lambda Container không phụ thuộc PyTorch (`ONNX Runtime`).
-* Nắm chắc thiết kế Event-Driven bất đồng bộ (S3 Presigned URL → SQS/DLQ → Lambda → DynamoDB/SNS), phân phối CloudFront OAC và giám sát bằng CloudWatch Metrics/Alarms.
-* Rèn luyện tư duy dự toán chi phí, phân tích hiệu năng/bộ nhớ thực tế và viết tài liệu kỹ thuật song ngữ Việt – Anh có tính tái lập cao.
+Khi viết bài về ONNX trên Lambda, tôi phải giải thích vì sao có hai số đo cho cùng một lần chạy. Phần xử lý ảnh mất 31,61 giây, còn Lambda ghi nhận 32,39 giây cho cả lần gọi. Từ đó, khi viết hướng dẫn, tôi chú ý ghi rõ thời điểm bắt đầu và kết thúc của từng phép đo để người đọc có thể tự đối chiếu.
+
+#### 5. Phối hợp trong nhóm
+
+Một trường hợp tôi nhớ là hệ thống xử lý ảnh thành công nhưng không gửi email. Từ ảnh chụp AWS Console Tưởng gửi, tôi dùng mã tác vụ để đối chiếu kết quả trên S3 với bản ghi trong DynamoDB. Diện tích ước tính là 7,34 ha, dưới ngưỡng cảnh báo 10 ha. Khi thử nhiều ảnh liên tiếp, chỉ cần trao đổi thêm mã tác vụ là cả hai biết đang xem cùng một lần chạy.
+
+#### 6. Cơ hội học từ cộng đồng
+
+Tôi đánh giá cao việc thực tập sinh được tham gia các sự kiện tại văn phòng. Trong 90 phút làm bài với Kiro, phần khó nhất với tôi là diễn đạt rõ ứng dụng cần làm gì. Tôi học được từ các bạn cách chia nhỏ yêu cầu để dễ kiểm tra từng phần.
 
 ---
 
 ### Mức độ hài lòng và góp ý
 
-Tôi **hài lòng** với chương trình thực tập FCAJ. Các buổi hướng dẫn và bài thực hành giúp tôi củng cố kiến thức AWS. Việc triển khai một dự án theo nhóm cũng giúp tôi hiểu rõ hơn quá trình từ thiết kế kiến trúc đến kiểm thử và theo dõi chi phí.
+**Điều bạn hài lòng nhất trong thời gian thực tập?**
 
-* **Điều bạn hài lòng nhất trong thời gian thực tập?**
+Tôi tự tin hơn khi tìm hiểu một dịch vụ AWS mới. Tôi dần hình thành thói quen đọc tài liệu, thử một ví dụ nhỏ rồi mới áp dụng vào dự án của nhóm.
 
-  Tôi hài lòng nhất vì đã tự tin hơn khi tìm hiểu một dịch vụ AWS mới. Trong lúc làm workshop, tôi dần hình thành thói quen đọc tài liệu, thử với một ví dụ nhỏ rồi mới áp dụng vào dự án của nhóm.
-* **Điều chương trình có thể cải thiện thêm cho các khóa thực tập sinh sau?**
+**Điều chương trình có thể cải thiện thêm cho các khóa thực tập sinh sau?**
 
-  Theo tôi, chương trình có thể khuyến khích mỗi nhóm chia sẻ ngắn gọn về một khó khăn khi làm workshop và cách nhóm đã giải quyết. Những kinh nghiệm này sẽ giúp các bạn khóa sau biết nên bắt đầu từ đâu khi gặp tình huống tương tự.
-* **Bạn có giới thiệu chương trình FCAJ cho bạn bè không? Vì sao?**
+Tôi mong mỗi nhóm có dịp chia sẻ ngắn về một lần gặp lỗi khi làm workshop. Điều tôi muốn nghe nhất là nhóm đã kiểm tra gì trước và dấu hiệu nào giúp họ tìm ra nguyên nhân.
 
-  Có. Chương trình phù hợp với sinh viên muốn tìm hiểu AWS qua bài thực hành và có cơ hội vận dụng kiến thức vào một dự án cụ thể.
+**Bạn có giới thiệu FCAJ cho bạn bè không? Vì sao?**
+
+Có. Tôi sẽ giới thiệu cho những bạn đã làm đồ án trên máy cá nhân và muốn thử đưa ứng dụng lên AWS. Các bài thực hành giúp các bạn thử từng dịch vụ trước khi kết hợp chúng trong một dự án.
+
+---
+
+### Đề xuất và dự định sau kỳ thực tập
+
+**Góp ý cho phần workshop**
+
+Tôi đề xuất các nhóm đổi bản hướng dẫn cho nhau và thử làm một bước ngắn, chẳng hạn tải ảnh mẫu rồi tìm kết quả trên bản đồ. Chỉ cần người thử ghi lại chỗ phải dừng để hỏi, nhóm viết sẽ biết đoạn nào cần giải thích kỹ hơn.
+
+**Dự định của tôi**
+
+Tôi muốn tiếp tục tự học AWS và thử dùng AWS SAM để tự động hóa một phần quy trình triển khai. Tôi dự định bắt đầu với hàm Lambda phục vụ API, sau đó thử tạo lại và dọn dẹp các tài nguyên liên quan từ cùng một mẫu cấu hình.
+
+Cảm ơn các anh chị admin và các bạn đã chia sẻ kinh nghiệm trong suốt kỳ thực tập. Tôi cũng cảm ơn Tưởng đã cùng tôi kiểm tra từng trường hợp và hoàn thiện tài liệu của nhóm.
