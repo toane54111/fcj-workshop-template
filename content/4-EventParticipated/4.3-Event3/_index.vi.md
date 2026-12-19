@@ -16,6 +16,8 @@ pre: " <b> 4.3. </b> "
 | **Địa điểm** | Tầng 26, Bitexco Financial Tower, phường Sài Gòn, TP. Hồ Chí Minh |
 | **Vai trò** | Người tham dự |
 
+**Session 05 — Industry Perspectives: Reality Beyond the Hype** phải dừng do chương trình đã hết thời gian.
+
 ---
 
 ### 2. Những điều mình học được
@@ -23,7 +25,6 @@ pre: " <b> 4.3. </b> "
 Đầu tháng 12, mình đã thử xây dựng ứng dụng cùng Kiro trong Mini-Hackathon. Khi đọc bài giới thiệu về **The Software Factory**, mình cũng tự hỏi nếu AI có thể đảm nhận ngày càng nhiều việc lập trình thì một sinh viên sắp ra trường như mình nên tập trung rèn kỹ năng nào?
 
 * Buổi chia sẻ giúp mình hình dung rõ hơn về quá trình chuyển từ **AI-assisted coding** (gợi ý từng dòng mã) sang **Agentic development** (AI thực hiện một chuỗi tác vụ theo ngữ cảnh), rồi đến mô hình **Software Factory** và **Dark Factory**. Điều mình quan tâm nhất là cách điều phối các AI agent, kiểm chứng kết quả tự động và xác định những bước cần con người kiểm tra.
-* Các ví dụ từ **Stripe, Shopify, OpenAI** cùng phần phân tích của **Anthropic** và **The Pragmatic Engineer** nhắc mình phải đọc kỹ mã do AI tạo ra. Nếu chỉ nhìn vào tốc độ viết mã, mình dễ bỏ sót lỗi logic, độ phức tạp không cần thiết và nợ kỹ thuật.
 * Mình ghi lại **ba kỹ năng** cần rèn thêm trước khi ra trường.
   * **Systems Thinking (Tư duy hệ thống):** Nhìn thấy sự liên kết tổng thể giữa hạ tầng, dữ liệu, bảo mật và nghiệp vụ thay vì chỉ tối ưu cục bộ từng hàm riêng lẻ.
   * **Engineering Judgement (Phán đoán kỹ thuật):** Biết đánh giá xem phương án AI đề xuất có thực sự phù hợp hay không, cân nhắc các đánh đổi (trade-off) về hiệu năng, chi phí và khả năng bảo trì.

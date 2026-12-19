@@ -31,4 +31,4 @@ I attended **three AWS community events** in person during my internship. Each e
 * **Date & Time:** Saturday, December 19, 2026 · 09:00
 * **Venue:** 26th Floor, Bitexco Financial Tower, Saigon Ward, Ho Chi Minh City, Vietnam
 * **Role:** Attendee
-* **Key Topics:** Evolution from AI-assisted coding to the Software Factory model and three durable capabilities for next-generation engineers (*Systems Thinking*, *Engineering Judgement*, *System Ownership*), grounded in lessons from leading engineering teams.
+* **Key Topics:** The shift from AI-assisted coding to the Software Factory model and three skills for engineers working with AI (*Systems Thinking*, *Engineering Judgement*, *System Ownership*).

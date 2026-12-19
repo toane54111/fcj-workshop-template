@@ -31,4 +31,4 @@ Trong kỳ thực tập, mình đã trực tiếp tham dự **3 sự kiện củ
 * **Thời gian:** 09:00, Thứ Bảy, ngày 19/12/2026
 * **Địa điểm:** Tầng 26, Bitexco Financial Tower, phường Sài Gòn, TP. Hồ Chí Minh
 * **Vai trò:** Người tham dự
-* **Nội dung chính:** Sự dịch chuyển từ AI-assisted coding sang mô hình Software Factory và 3 năng lực cốt lõi của kỹ sư thế hệ mới (*Systems Thinking*, *Engineering Judgement*, *System Ownership*) kèm đối chiếu thực tế từ các đội ngũ kỹ thuật lớn.
+* **Nội dung chính:** Quá trình chuyển từ AI-assisted coding sang mô hình Software Factory và ba kỹ năng cần rèn luyện khi làm việc với AI (*Systems Thinking*, *Engineering Judgement*, *System Ownership*).

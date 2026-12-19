@@ -16,6 +16,8 @@ pre: " <b> 4.3. </b> "
 | **Venue** | 26th Floor, Bitexco Financial Tower, Saigon Ward, Ho Chi Minh City, Vietnam |
 | **Role** | Attendee |
 
+**Session 05 — Industry Perspectives: Reality Beyond the Hype** was cut short because the event ran out of time.
+
 ---
 
 ### 2. What I Learned
@@ -23,7 +25,6 @@ pre: " <b> 4.3. </b> "
 Earlier in December, I used Kiro to build an app during the mini-hackathon. Reading the description of **The Software Factory** made me wonder which skills to focus on as I approach graduation and AI takes on more of the coding.
 
 * The talk traced the shift from **AI-assisted coding** (line-by-line suggestions) to **agentic development** (a series of tasks carried out in context) and then to the **Software Factory** and **Dark Factory** models. I was most interested in how teams coordinate agents, verify their output automatically, and decide where human review is needed.
-* Examples from **Stripe, Shopify, and OpenAI**, along with analysis from **Anthropic** and **The Pragmatic Engineer**, reminded me why it matters to read the code an agent produces. Focusing on speed alone makes it easy to miss subtle logic bugs, unnecessary complexity, and technical debt.
 * I wrote down **three skills** I want to work on before graduation.
   * **Systems Thinking:** Seeing how infrastructure, data flow, security boundaries, and product requirements interact as a whole rather than focusing only on isolated functions.
   * **Engineering Judgement:** Having enough technical depth to evaluate AI-proposed solutions critically and weigh trade-offs in performance, cost, simplicity, and maintainability.
