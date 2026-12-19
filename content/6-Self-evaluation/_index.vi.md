@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong suốt thời gian tham gia chương trình thực tập **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** tại **Công ty TNHH Amazon Web Services Viet Nam** (từ **01/10/2026** đến **01/01/2027**), tôi (**Trần Quang Toản**) đã có cơ hội tiếp cận hệ thống thực hành chuyên sâu về điện toán đám mây AWS: từ quản trị danh tính & mạng (IAM, VPC, EC2, SSM), lưu trữ & kiến trúc chịu tải cao (S3, ALB, Auto Scaling, RDS, DynamoDB, ElastiCache Redis, CloudFront), cho tới tách rời luồng bất đồng bộ (SQS, SNS) và giám sát CloudWatch.
+Tôi là **Trần Quang Toản**, thực tập sinh chương trình **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** tại **Công ty TNHH Amazon Web Services Việt Nam** (từ **01/10/2026** đến **01/01/2027**). Trong các bài thực hành, tôi đã cấu hình quyền truy cập và mạng với IAM, VPC, EC2 và SSM. Tôi cũng làm việc với S3, ALB, Auto Scaling, RDS, DynamoDB, ElastiCache và CloudFront, sau đó dùng SQS và SNS để xử lý thông điệp bất đồng bộ và CloudWatch để giám sát hệ thống.
 
 Trong workshop phát hiện vết cháy rừng trên ảnh Sentinel-2, tôi phụ trách phần xử lý ảnh, API và đóng gói worker để chạy trên AWS Lambda. Tôi phối hợp với Trần Văn Tưởng để nối luồng tải ảnh từ giao diện đến S3 và kiểm tra kết quả trên bản đồ. Khi thử nghiệm, chúng tôi dùng cùng một mã tác vụ để đối chiếu dữ liệu trên giao diện với bản ghi trong DynamoDB và log trên CloudWatch.
 

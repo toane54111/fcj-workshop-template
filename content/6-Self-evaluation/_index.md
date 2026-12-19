@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Throughout the **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** internship at **Amazon Web Services Viet Nam Company Limited** (**01/10/2026 – 01/01/2027**), I (**Trần Quang Toản**) built practical hands-on mastery across core AWS services: identity and networking (IAM, VPC, EC2, SSM), high-availability web and data layers (S3, ALB, Auto Scaling, RDS, DynamoDB, ElastiCache Redis, CloudFront), and asynchronous observability (SQS, SNS, CloudWatch).
+I’m **Trần Quang Toản**, an intern in the **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** program at **Amazon Web Services Vietnam Company Limited** (**October 1, 2026 – January 1, 2027**). During the labs, I configured access and networking with IAM, VPC, EC2 and SSM. I also worked with S3, ALB, Auto Scaling, RDS, DynamoDB, ElastiCache and CloudFront, then used SQS and SNS for asynchronous messaging and CloudWatch for monitoring.
 
 For our Sentinel-2 burn scar workshop, I worked on image processing, the API and packaging the worker for AWS Lambda. Trần Văn Tưởng and I connected the browser upload flow to S3 and checked the results on the map. We used the same job ID to compare the interface with the DynamoDB record and CloudWatch logs.
 

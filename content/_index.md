@@ -8,23 +8,23 @@ chapter: false
 # Internship Report
 
 ### Student Information:
-&emsp; **Full Name:** Tran Quang Toan
+&emsp; **Full Name:** Trần Quang Toản
 
 &emsp; **Phone Number:** 0389968322
 
 &emsp; **Email:** tranquangtoandalat@gmail.com
 
-&emsp; **University:** Ho Chi Minh City University of Technology and Education (HCMUTE)
+&emsp; **University:** Ho Chi Minh City University of Technology and Engineering (HCM-UTE)
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
+&emsp; **Internship Company:** Amazon Web Services Vietnam Company Limited
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 01/10/2026 to 01/01/2027
+&emsp; **Internship Duration:** October 1, 2026 – January 1, 2027
 
-![Tran Quang Toan Profile Portrait](/images/avatar.jpg)
+![Portrait of Trần Quang Toản](/images/avatar.jpg)
 
 ---
 

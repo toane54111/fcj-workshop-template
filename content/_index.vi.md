@@ -14,11 +14,11 @@ chapter: false
 
 &emsp; **Email:** tranquangtoandalat@gmail.com
 
-&emsp; **Trường:** Đại học Công nghệ Kỹ thuật TP.HCM
+&emsp; **Trường:** Trường Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh (HCM-UTE)
 
 &emsp; **Ngành:** Công nghệ thông tin
 
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Việt Nam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
