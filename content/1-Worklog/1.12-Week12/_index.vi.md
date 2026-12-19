@@ -1,58 +1,25 @@
 ---
 title: "Worklog Tuần 12"
-date: 2024-01-01
-weight: 2
+date: 2026-12-19
+weight: 12
 chapter: false
-pre: " <b> 1.12 </b> "
+pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-### Mục tiêu tuần 12:
+### Mục tiêu tuần 12
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Tôi kiểm tra lại các số liệu dùng trong bài viết về ONNX trên Lambda và rà soát bản báo cáo song ngữ. Tôi muốn người đọc hiểu thời gian nào được đo trong mã xử lý ảnh và thời gian nào do Lambda ghi nhận.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Nhật ký công việc
 
+| Thứ | Công việc | Ngày thực hiện | Nguồn tài liệu |
+| --- | --- | --- | --- |
+| Thứ Sáu | **Đối chiếu kết quả tối ưu.** Tôi xem lại cách chia ảnh EMSR214 thành các mảnh 256 × 256 pixel. Khi đổi bước trượt từ 128 lên 240 pixel và căn mảnh cuối theo mép ảnh, số mảnh mỗi mô hình xử lý giảm từ 81 xuống 25. Tôi ghi rõ trong bản nháp rằng nhóm cũng đã điều chỉnh batch size và cấu hình ONNX Runtime. | 18/12/2026 | [ONNX Runtime](https://onnxruntime.ai/docs/api/python/api_summary.html) · [Lambda REPORT](https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html) |
+| Thứ Sáu | **Kiểm tra bản demo.** Tôi đối chiếu địa chỉ API trong cấu hình giao diện CloudFront với tài liệu triển khai. API `/health` trả về `healthy` và `/samples` trả về 5 mẫu, trong đó có một ảnh 3 kênh để thử lỗi. Tôi tách bước kiểm tra kết nối này khỏi bài thử chạy suy luận với một ảnh mới. | 18/12/2026 | [API Lambda](https://github.com/toane54111/Wirefire_Detect/blob/main/aws-serverless-deploy/backend/api/api_handler.py) · [Workshop 5.5](../../5-workshop/5.5-api-cloudfront-frontend/) |
+| Thứ Sáu | **Rà soát tài liệu nộp.** Tôi dựng thử website bằng Hugo, kiểm tra liên kết nội bộ, ảnh minh họa và tệp PDF dự toán ở cả hai ngôn ngữ. Khi đối chiếu hướng dẫn FCAJ với sơ đồ kiến trúc, tôi tách vai trò của từng dịch vụ AWS thành một mục riêng trong `summary.md`. | 18/12/2026 | [FCAJ Submission](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission) · [FCAJ Worklog](https://hcm-rules.awsfcaj.com/scoring/attentions) |
+| Thứ Bảy | **The Software Factory và báo cáo cuối kỳ.** Tôi tham dự buổi chia sẻ về trách nhiệm của kỹ sư khi dùng AI. Khi rà báo cáo, tôi đối chiếu các bài thu hoạch với ảnh check-in và tách kết quả đánh giá mô hình trên tập kiểm thử khỏi số đo tốc độ xử lý trên Lambda. | 19/12/2026 | [The Software Factory](../../4-eventparticipated/4.3-event3/) · [Kết quả đánh giá](https://github.com/toane54111/Wirefire_Detect/blob/main/ket_qua_danh_gia_tong_hop/ket_qua_so.txt) |
 
-### Kết quả đạt được tuần 12:
+### Kết quả đạt được tuần 12
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Ở lần chạy tham chiếu với EMSR214, mã xử lý ảnh ghi nhận **31,61 giây**, còn Lambda ghi nhận **32,39 giây** cho cả lần gọi. Tôi đã làm rõ sự khác biệt này trong bản nháp bài chia sẻ.
+* Cả hai bản workshop dùng cùng 47 ảnh. Tôi kiểm tra đường dẫn trong bản dựng Hugo, bao gồm ba trang sự kiện và ảnh check-in tương ứng.

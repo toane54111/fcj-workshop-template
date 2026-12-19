@@ -1,46 +1,34 @@
 ---
-title: "Các events đã tham gia"
-date: 2024-01-01
+title: "Các sự kiện đã tham gia"
+date: 2026-12-19
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+**Trần Quang Toản** · First Cloud AI Journey (FCAJ) · 01/10/2026 – 01/01/2027
 
-> Trong phần này, các bạn cần liệt kê và mô tả chi tiết các sự kiện (event) mà mình đã tham gia trong suốt quá trình thực tập hoặc làm việc. 
-> 
-> Mỗi sự kiện nên được trình bày theo định dạng Event 1, Event 2, Event 3…, kèm theo các thông tin:
-> * Tên sự kiện
-> * Thời gian tổ chức
-> * Địa điểm (nếu có)
-> * Vai trò của bạn trong sự kiện (người tham dự, hỗ trợ tổ chức, diễn giả, v.v.)
-> * Mô tả ngắn gọn nội dung và hoạt động chính trong sự kiện
-> * Kết quả hoặc giá trị đạt được (bài học, kỹ năng mới, đóng góp cho nhóm/dự án)
-> * Việc liệt kê này giúp thể hiện rõ sự tham gia thực tế của bạn, cũng như các kỹ năng mềm và kinh nghiệm bạn đã tích lũy qua từng sự kiện.
+Trong kỳ thực tập, mình đã trực tiếp tham dự **3 sự kiện của cộng đồng AWS**. Mỗi bài dưới đây đều có ảnh check-in và phần ghi lại những gì mình học được, cùng cách mình dự định áp dụng.
 
+---
 
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+### [Sự kiện 1 · AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City](4.1-event1/)
 
-### [Event 1](4.1-Event1/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
+* **Thời gian:** 09:00 – 12:00, Thứ Bảy, ngày 05/12/2026
+* **Địa điểm:** Tầng 26, Bitexco Financial Tower, TP. Hồ Chí Minh
+* **Vai trò:** Người tham dự (Watch Party & Mini-Hackathon)
+* **Nội dung chính:** Sau phần điểm tin AWS re:Invent 2026 và giới thiệu cách làm việc theo đặc tả (spec-driven) trong AI-SDLC, mình dùng Kiro để xây dựng ứng dụng full-stack và đã nộp bài cho Mini-Hackathon 90 phút.
 
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
+### [Sự kiện 2 · Cloud Mastery x FCAJ: CloudOps Thực chiến](4.2-event2/)
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+* **Thời gian:** 09:00 – 12:00, Thứ Bảy, ngày 12/12/2026
+* **Địa điểm:** Tầng 26, Bitexco Financial Tower, TP. Hồ Chí Minh
+* **Vai trò:** Người tham dự
+* **Nội dung chính:** CloudOps quy mô doanh nghiệp gồm Shift-Left Security & Safe Release, chu trình tự động hóa Build – Break – Heal (Backstage, AWS FIS, Agentic Ops), kiến trúc mạng đa tài khoản (VPC Peering vs Transit Gateway) và chịu lỗi AZ (Gray Failure, Static Stability, ARC Zonal Shift).
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
+### [Sự kiện 3 · The Software Factory: What It Means for the Next Generation](4.3-event3/)
 
-
-
-### [Event 2](4.2-Event2/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
-
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
-
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
-
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
-
+* **Thời gian:** 09:00, Thứ Bảy, ngày 19/12/2026
+* **Địa điểm:** Tầng 26, Bitexco Financial Tower, phường Sài Gòn, TP. Hồ Chí Minh
+* **Vai trò:** Người tham dự
+* **Nội dung chính:** Sự dịch chuyển từ AI-assisted coding sang mô hình Software Factory và 3 năng lực cốt lõi của kỹ sư thế hệ mới (*Systems Thinking*, *Engineering Judgement*, *System Ownership*) kèm đối chiếu thực tế từ các đội ngũ kỹ thuật lớn.

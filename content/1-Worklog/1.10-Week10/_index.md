@@ -1,57 +1,25 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-09
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 10 objectives
 
-### Week 10 Objectives:
+After deploying the application in week 9, I revisited the decisions that someone following the workshop would need to understand. I focused on packaging the models, transferring GeoTIFFs and estimating the cost of processing occasional batches of images.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Daily worklog
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Activities | Date | References |
+| --- | --- | --- | --- |
+| Saturday | **Building with Kiro.** I entered the 90-minute mini-hackathon and submitted my full-stack app. I learned to define what the frontend sends to the API and what it expects back before asking Kiro to implement each part. | 5 December 2026 | [Agenda](https://luma.com/2ji5zv18) · [Event notes and photo](../../4-eventparticipated/4.1-event1/) |
+| Tuesday | **Packaging the models.** I checked the sizes of the U-Net and UPerNet ONNX files. Together they occupy about 261 MiB. I used this example to explain why we packaged the worker, Rasterio and ONNX Runtime in a Docker image, pushed it to Amazon ECR and deployed it to Lambda. | 8 December 2026 | [Lambda container images](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html) · [Dockerfile](https://github.com/toane54111/Wirefire_Detect/blob/main/aws-serverless-deploy/backend/worker/Dockerfile) |
+| Tuesday | **Uploading an image.** I drew the two paths that are easy to confuse in the architecture diagram. CloudFront uses OAC to read the web application from a private bucket. For a local image, the API Lambda function signs a URL so the browser can upload directly to the data bucket. I documented how a regional S3 endpoint resolved the `307 Temporary Redirect` we had encountered. | 8 December 2026 | [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [CloudFront OAC](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
+| Wednesday | **Estimating costs.** I reviewed our estimate for 100 scenes per month. CloudWatch (USD 1.47) and CloudFront (USD 1.26) were the two largest items. I documented the retention periods for uploads, results and logs to explain how we control storage costs. | 9 December 2026 | [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) · [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
 
+### Week 10 outcomes
 
-### Week 10 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* I completed the diagrams for worker packaging and image uploads. I can now show where Lambda processes a request and where the browser communicates directly with S3.
+* The estimate came to **USD 3.20 per month**. I distinguished it from our USD 5 alert budget and the amount on the actual bill. [View the team estimate](/attachments/budget_estimation.pdf).

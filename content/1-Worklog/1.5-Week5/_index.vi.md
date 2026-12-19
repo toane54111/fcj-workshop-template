@@ -1,59 +1,23 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-11-06
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 5
 
-### Mục tiêu tuần 5:
+* Hệ thống hóa và ôn tập toàn bộ các dịch vụ AWS cốt lõi đã học trong tháng đầu tiên (IAM, VPC, EC2, S3, ALB, Auto Scaling, RDS, CloudWatch).
+* Tìm hiểu tư duy kết nối nhiều dịch vụ AWS thành một dự án hoàn chỉnh end-to-end qua các video hướng dẫn chuyên sâu trên YouTube để chuẩn bị định hướng cho đồ án Workshop.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Nhật ký công việc
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày thực hiện | Nguồn tài liệu |
+| --- | --- | --- | --- |
+| Thứ Sáu | - Ôn tập lại toàn bộ kiến thức nền tảng và các bài lab tháng đầu tiên (quản trị quyền IAM, mạng VPC, EC2, lưu trữ S3, cân bằng tải ALB/ASG, RDS và giám sát CloudWatch), xâu chuỗi mối liên hệ giữa từng thành phần trong hệ thống thực tế. <br> - Xem các video kỹ thuật trên YouTube hướng dẫn xây dựng một dự án AWS hoàn chỉnh kết hợp đầy đủ các tầng dịch vụ (Networking, Compute, Storage, Database, Security, Monitoring & Cost Control), ghi chú các mô hình kiến trúc mẫu để làm nền tảng cho đồ án cuối kỳ. | 06/11/2026 | [Cổng tài liệu First Cloud Journey](https://cloudjourney.awsfcaj.com/) · [AWS Architecture Center](https://aws.amazon.com/architecture/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
 
+### Kết quả đạt được tuần 5
 
-### Kết quả đạt được tuần 5:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Nắm chắc bức tranh tổng thể về cách phối hợp nhiều dịch vụ AWS trong một kiến trúc ứng dụng hoàn chỉnh thay vì chỉ vận hành từng dịch vụ đơn lẻ.
+* Hình thành khung tư duy thiết kế kiến trúc end-to-end chuẩn Well-Architected, sẵn sàng bước vào giai đoạn học các dịch vụ dữ liệu/CDN chuyên sâu và lên ý tưởng Workshop tốt nghiệp.

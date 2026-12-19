@@ -1,44 +1,34 @@
 ---
 title: "Events Participated"
-date: 2024-01-01
+date: 2026-12-19
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
-{{% /notice %}}
+**Trần Quang Toản** · First Cloud AI Journey (FCAJ) · October 1, 2026 – January 1, 2027
 
-> In this section, you should list and describe in detail the events you have participated in during your internship or work experience.  
-> 
-> Each event should be presented in the format Event 1, Event 2, Event 3…, along with the following details:
-> * Event name
-> * Date and time
-> * Location (if applicable)
-> * Your role in the event (attendee, event support, speaker, etc.)
-> * A brief description of the event’s content and main activities
-> * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
-> * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
-
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
-
-### [Event 1](4.1-Event1/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
-
-&emsp;**Date & Time:** 09:00, August 13, 2025  
-
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
-
-&emsp;**Role:** Attendee  
+I attended **three AWS community events** in person during my internship. Each entry includes what I learned, how I plan to use it, and a check-in photo.
 
 ---
 
-### [Event 2](4.2-Event2/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+### [Event 1 · AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City](4.1-event1/)
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+* **Date & Time:** Saturday, December 5, 2026 · 09:00 – 12:00
+* **Venue:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
+* **Role:** Attendee (Watch Party & Mini-Hackathon)
+* **Key Topics:** After the AWS re:Invent 2026 recap and the introduction to spec-driven AI-SDLC, I used Kiro to build a full-stack app and submitted my entry for the 90-minute mini-hackathon.
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+### [Event 2 · Cloud Mastery x FCAJ: Practical CloudOps](4.2-event2/)
 
-&emsp;**Role:** Attendee  
+* **Date & Time:** Saturday, December 12, 2026 · 09:00 – 12:00
+* **Venue:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City, Vietnam
+* **Role:** Attendee
+* **Key Topics:** Enterprise CloudOps covering Shift-Left Security & Safe Release, Build – Break – Heal automation (Backstage, AWS FIS, Agentic Ops), multi-account AWS networking (VPC Peering vs. Transit Gateway), and AZ outage resilience (Gray Failure, Static Stability, ARC Zonal Shift).
+
+### [Event 3 · The Software Factory: What It Means for the Next Generation](4.3-event3/)
+
+* **Date & Time:** Saturday, December 19, 2026 · 09:00
+* **Venue:** 26th Floor, Bitexco Financial Tower, Saigon Ward, Ho Chi Minh City, Vietnam
+* **Role:** Attendee
+* **Key Topics:** Evolution from AI-assisted coding to the Software Factory model and three durable capabilities for next-generation engineers (*Systems Thinking*, *Engineering Judgement*, *System Ownership*), grounded in lessons from leading engineering teams.

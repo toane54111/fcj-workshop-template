@@ -1,59 +1,23 @@
 ---
 title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+date: 2026-11-26
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 8
 
-### Mục tiêu tuần 8:
+* Chốt kiến trúc Serverless Event-Driven cho đồ án tốt nghiệp **Nền tảng AI Phát hiện & Cảnh báo Sớm Cháy rừng từ ảnh vệ tinh Sentinel-2**.
+* Hoàn thành Giai đoạn 1 (đóng gói cục bộ): chuyển đổi mô hình PyTorch sang ONNX không phụ thuộc PyTorch, xây dựng backend Lambda handlers và kiểm thử nội bộ toàn luồng.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Nhật ký công việc
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày thực hiện | Nguồn tài liệu |
+| --- | --- | --- | --- |
+| Thứ Năm | - Đối chiếu chi tiết tiêu chí chấm điểm FCAJ (`hcm-rules.awsfcaj.com`) và lập kế hoạch triển khai 5 giai đoạn cho kiến trúc **Serverless Event-Driven** trên `ap-southeast-1` (CloudFront OAC, S3, API Gateway HTTP API, SQS/DLQ, Lambda Container, DynamoDB, SNS, CloudWatch, IAM). <br> - Hoàn thành **Giai đoạn 1 — Đóng gói & Kiểm thử cục bộ**: <br> &emsp; + Chuyển đổi 2 mô hình PyTorch **U-Net (31.04M)** và **UPerNet ResNet50 (37.31M)** sang **ONNX đơn tệp** (`export_onnx.py`), đạt độ đồng thuận mask pixel **100%** trên ảnh EMSR239 khi giữ nguyên cách chia ảnh và tăng tốc CPU ngay trên máy cục bộ. <br> &emsp; + Xây dựng lõi suy luận không PyTorch (`inference_core.py` hỗ trợ đủ U-Net ONNX, UPerNet ONNX, Baseline V3 NBR/NDWI và sinh lớp phủ PNG theo diện tích hiệu chỉnh vĩ độ), `worker_handler.py` và `api_handler.py`. <br> &emsp; + Chuẩn bị bộ dữ liệu mẫu Copernicus EMS (4 cảnh Sentinel-2 L2A + 1 tệp ảnh 3 kênh sai chuẩn để kiểm thử validation/DLQ) và chạy đạt toàn bộ kiểm thử tự động (`local_smoke_test.py`). | 26/11/2026 | [AWS Lambda Container Images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) · [ONNX Runtime Documentation](https://onnxruntime.ai/docs/) · [S3 Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
 
+### Kết quả đạt được tuần 8
 
-### Kết quả đạt được tuần 8:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Tôi chuyển worker sang ONNX Runtime. Trên ảnh EMSR239, các mặt nạ trùng với đầu ra PyTorch khi giữ nguyên cách chia ảnh.
+* Hoàn thiện toàn bộ mã nguồn Backend API, Worker xử lý GeoTIFF 12 kênh, quy tắc kiểm tra 3 lớp và bộ smoke test sẵn sàng đóng gói Docker lên AWS.

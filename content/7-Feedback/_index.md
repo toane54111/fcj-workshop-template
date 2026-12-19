@@ -1,47 +1,43 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-12-01
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+### Personal Reflection & Feedback on First Cloud AI Journey
 
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+#### 1. Learning & Working Environment
 
-### Overall Evaluation
+The AWS Study Group labs introduced individual services. The workshop gave me a chance to use them together to solve a specific problem.
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+#### 2. Mentorship & Program Coordination
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+The mentors helped me pay closer attention to granting only the IAM permissions needed, setting cost alerts and cleaning up resources after each lab.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+#### 3. Alignment Between Academic Major and Cloud Engineering
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+Working with Sentinel-2 burn scar segmentation taught me how to package a model and track results when moving from a local environment to AWS.
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+#### 4. Key Skills Gained
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+* Packaging PyTorch-free AI models via **ONNX Runtime + Amazon ECR + AWS Lambda Containers (AL2023)**.
+* Designing resilient asynchronous event-driven pipelines (Regional S3 Presigned PUT → SQS/DLQ → Lambda → DynamoDB/SNS), securing static SPAs with **CloudFront OAC**, and monitoring with CloudWatch Custom Metrics & Alarms.
+* Performing realistic cloud cost modeling, latency/memory tuning, and writing reproducible bilingual engineering documentation.
 
 ---
 
-### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+### Overall satisfaction and feedback
 
----
+I am **satisfied** with the FCAJ internship. The guided sessions and hands-on labs helped me strengthen my AWS skills. The team project gave me a better understanding of the steps from architecture design to testing and cost monitoring.
 
-### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+* **What satisfied you the most during the internship?**
+
+  Deploying an application on AWS helped me understand how the services work together. For example, I could use a job ID to follow an image from the S3 upload to the DynamoDB result and the SNS notification.
+* **What could be improved for future FCAJ cohorts?**
+
+  A short checklist covering account quotas and verification requirements before deployment would help teams plan their work with Lambda and CloudFront.
+* **Would you recommend FCAJ to your friends? Why?**
+
+  Yes. I would recommend FCAJ to students who want to learn AWS through practical exercises and apply what they learn to a project.

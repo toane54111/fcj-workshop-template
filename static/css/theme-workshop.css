@@ -226,3 +226,33 @@ div.notices.info p {
   border-top: 30px solid #fd9827;
   background: #fff2db;
 }
+
+/* Each Markdown paragraph pairs a screenshot with its caption. */
+#body .workshop-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(24rem, 45%)), 1fr));
+  gap: 1.5rem 1rem;
+  margin: 1.5rem 0;
+}
+
+#body .workshop-shots > p {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+
+#body .workshop-shots > p:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+#body .workshop-shots img {
+  max-width: 100%;
+  max-height: 32rem;
+  margin: 0 auto 0.65rem;
+  border: 1px solid #d5dbe0;
+  border-radius: 4px;
+  cursor: zoom-in;
+}

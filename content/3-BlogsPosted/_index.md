@@ -1,22 +1,30 @@
 ---
-title: "Blogs Posted"
-date: 2024-01-01
+title: "Technical blogs"
+date: 2026-12-01
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
+### Lessons from deploying the wildfire detection system on AWS
 
-This section will list and introduce the blogs you have posted to [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). For example:
+These three articles cover issues we encountered while deploying the workshop, from processing satellite imagery on Lambda to uploading files to S3 and estimating costs. Each article includes a diagram of the relevant components.
 
-###  [Blog 1 - SESSION POLICIES IN AMAZON EKS POD IDENTITY](3.1-Blog1/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+* Project team members are **Trần Quang Toản** and **Trần Văn Tưởng**.
+* **Reference Repository:** [Wirefire_Detect / aws-serverless-deploy](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
-###  [Blog 2 - ...](3.2-Blog2/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### Posts in AWS Study Group
 
-###  [Blog 3 - ...](3.3-Blog3/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+* [Post by Trần Quang Toản](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375215703243388/)
+* Posts by Trần Văn Tưởng · [Post 1](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375318319899793/) · [Post 2](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2375213479910277/)
+
+---
+
+### Articles
+
+1. **[Running ONNX on AWS Lambda, from 113.5 to 31.6 seconds for one satellite scene](3.1-blog1/)**
+   * On EMSR214, the number of tiles per model fell from 81 to 25. The article explains how we changed tiling, batch size and ONNX Runtime settings.
+2. **[Direct GeoTIFF uploads to S3 and frontend delivery through CloudFront](3.2-blog2/)**
+   * The browser uploads directly to S3 through a presigned PUT. API Gateway handles metadata and CloudFront uses OAC to serve the frontend from a private bucket.
+3. **[The cost of processing 100 scenes per month and five AWS deployment lessons](3.3-blog3/)**
+   * We estimated USD 3.20 for 100 scenes per month. The article explains how we limit concurrency, manage data retention and monitor the budget.

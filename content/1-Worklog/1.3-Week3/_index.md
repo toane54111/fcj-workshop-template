@@ -1,57 +1,23 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-23
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 3 Objectives
 
-### Week 3 Objectives:
+* Master Amazon EC2 virtual server administration (Windows & Linux), Custom AMI creation, and bastion-free access via AWS Systems Manager (SSM).
+* Practice cost and usage governance using fine-grained IAM Policy JSON documents.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Daily Worklog
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Activities | Date | References |
+| --- | --- | --- | --- |
+| Friday | - Completed hands-on Workshop `000004` (*Introduction to Amazon EC2*): <br> &emsp; + Built a **Windows Server 2025 Custom AMI** with **EC2Launch v2 Sysprep** (`agent-config.yml` / `agent.log`) and practiced instance access recovery. <br> &emsp; + Troubleshot `Not connected` status in **AWS Systems Manager (SSM) Session Manager** end-to-end by verifying IAM Role (`AmazonSSMManagedInstanceCore`), Public IPv4, Internet Gateway Route Table, outbound HTTPS Security Group rules, and Network ACLs. <br> &emsp; + Deployed a **LAMP Server on EC2 Linux** (`phpinfo.php` verification and MariaDB database administration). <br> &emsp; + Practiced **Cost & Usage Governance** (Section 8): authored JSON IAM Policies attached to IAM Groups restricting Region (`ap-southeast-1`), EC2 Instance Families, EBS volume types, and IP/time-based deletion conditions; performed complete EC2/VPC/RDS/CloudWatch cleanup. | 23 October 2026 | [Introduction to Amazon EC2 (000004)](https://000004.awsfcaj.com/) · [Keypair & SSM Windows](https://000004.awsfcaj.com/vi/5-amazonec2basic/5.5-keypair-ssm-windows/) · [LAMP Server on EC2 Linux](https://000004.awsfcaj.com/vi/6-awsfcjmanagement-linux/6.1-lampserveronec2linux/6.1.2-testlampserver/) · [Cost & Usage Governance](https://000004.awsfcaj.com/vi/8-costusagegovernance/) |
 
+### Week 3 Achievements
 
-### Week 3 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Gained practical proficiency in Custom AMI creation (Sysprep), Linux LAMP server deployment, and diagnosing SSM Session Manager connectivity across both IAM and VPC layers.
+* Learned to enforce cloud governance guardrails with IAM Policies to control allowed regions, compute families, and cost exposure.

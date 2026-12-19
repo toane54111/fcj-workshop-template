@@ -1,57 +1,23 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-26
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 8 Objectives
 
-### Week 8 Objectives:
+* Finalize the Serverless Event-Driven AWS architecture for the graduation project: **Wildfire Detection & Early Warning Platform on Sentinel-2 Imagery**.
+* Complete Phase 1 (local packaging): export PyTorch models to PyTorch-free ONNX, implement backend Lambda handlers, and pass end-to-end local smoke tests.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Daily Worklog
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Activities | Date | References |
+| --- | --- | --- | --- |
+| Thursday | - Audited FCAJ grading criteria (`hcm-rules.awsfcaj.com`) and structured a 5-phase implementation plan for the `ap-southeast-1` **Serverless Event-Driven** architecture (CloudFront OAC, S3, API Gateway HTTP API, SQS/DLQ, Lambda Container, DynamoDB, SNS, CloudWatch, IAM). <br> - Completed **Phase 1 — Local Packaging & Verification**: <br> &emsp; + Exported PyTorch **U-Net (31.04M)** and **UPerNet ResNet50 (37.31M)** checkpoints into single-file **ONNX** models (`export_onnx.py`), achieving **100%** pixel-level agreement on EMSR239 with the same tiling as the PyTorch run. <br> &emsp; + Implemented PyTorch-free geospatial inference (`inference_core.py` supporting U-Net ONNX, UPerNet ONNX, and Baseline V3 NBR/NDWI with latitude-adjusted area estimation), plus `worker_handler.py` and `api_handler.py`. <br> &emsp; + Prepared Copernicus EMS sample GeoTIFFs (4 valid 12-band scenes + 1 invalid 3-band GeoTIFF for validation/DLQ testing) and passed all mocked AWS tests in `local_smoke_test.py`. | 26 November 2026 | [AWS Lambda Container Images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) · [ONNX Runtime Documentation](https://onnxruntime.ai/docs/) · [S3 Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |
 
+### Week 8 Achievements
 
-### Week 8 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* I moved inference to ONNX Runtime. With identical tiling on EMSR239, the masks matched the corresponding PyTorch outputs.
+* Delivered verified API/Worker code, 3-layer GeoTIFF validation, and automated smoke tests ready for containerization and AWS deployment.

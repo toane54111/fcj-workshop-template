@@ -1,57 +1,25 @@
 ---
 title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-19
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 12 objectives
 
-### Week 12 Objectives:
+I checked the measurements in my draft about ONNX on Lambda and reviewed the bilingual report. I wanted readers to see which timing came from the image processing code and which came from Lambda.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Daily worklog
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Activities | Date | References |
+| --- | --- | --- | --- |
+| Friday | **Reviewing the optimization.** I revisited how we split EMSR214 into 256 × 256 pixel tiles. Increasing the stride from 128 to 240 pixels and aligning the last tile with the image edge reduced the count from 81 to 25 per model. I also documented the changes to batch size and ONNX Runtime settings in the draft. | 18 December 2026 | [ONNX Runtime](https://onnxruntime.ai/docs/api/python/api_summary.html) · [Lambda REPORT](https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html) |
+| Friday | **Checking the demo.** I compared the API address in the web application served by CloudFront with the deployment guide. The `/health` endpoint returned `healthy`, and `/samples` returned five entries, including a three-band image for the failure test. I recorded these connectivity checks separately from the test that runs inference on a new image. | 18 December 2026 | [API Lambda](https://github.com/toane54111/Wirefire_Detect/blob/main/aws-serverless-deploy/backend/api/api_handler.py) · [Workshop 5.5](../../5-workshop/5.5-api-cloudfront-frontend/) |
+| Friday | **Reviewing the submission.** I built the website locally with Hugo and checked internal links, screenshots and the cost estimate PDF in both languages. After comparing the FCAJ requirements with the architecture diagram, I gave each AWS service a clear role in a dedicated section of `summary.md`. | 18 December 2026 | [FCAJ Submission](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission) · [FCAJ Worklog](https://hcm-rules.awsfcaj.com/scoring/attentions) |
+| Saturday | **The Software Factory and final review.** I attended a talk about engineers’ responsibility when working with AI. During the report review, I checked the event notes against the photos and separated test-set model quality from Lambda processing times. | 19 December 2026 | [The Software Factory](../../4-eventparticipated/4.3-event3/) · [Evaluation results](https://github.com/toane54111/Wirefire_Detect/blob/main/ket_qua_danh_gia_tong_hop/ket_qua_so.txt) |
 
+### Week 12 outcomes
 
-### Week 12 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* For the reference run on EMSR214, the image processing code recorded **31.61 seconds** and Lambda reported **32.39 seconds** for the invocation. I explained the difference in my draft.
+* Both versions of the workshop use the same 47 images. I checked the links in the Hugo build, including the three event pages and their check-in photos.

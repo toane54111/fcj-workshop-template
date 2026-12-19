@@ -1,40 +1,32 @@
 ---
 title: "Tự đánh giá"
-date: 2024-01-01
+date: 2026-12-01
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+Trong suốt thời gian tham gia chương trình thực tập **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** tại **Công ty TNHH Amazon Web Services Viet Nam** (từ **01/10/2026** đến **01/01/2027**), tôi (**Trần Quang Toản**) đã có cơ hội tiếp cận hệ thống thực hành chuyên sâu về điện toán đám mây AWS: từ quản trị danh tính & mạng (IAM, VPC, EC2, SSM), lưu trữ & kiến trúc chịu tải cao (S3, ALB, Auto Scaling, RDS, DynamoDB, ElastiCache Redis, CloudFront), cho tới tách rời luồng bất đồng bộ (SQS, SNS) và giám sát CloudWatch.
 
-Trong suốt thời gian thực tập tại **[Tên công ty/tổ chức]** từ **[ngày bắt đầu]** đến **[ngày kết thúc]**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
-Tôi đã tham gia **[mô tả ngắn gọn dự án hoặc công việc chính]**, qua đó cải thiện kỹ năng **[liệt kê kỹ năng: lập trình, phân tích, viết báo cáo, giao tiếp…]**.  
+Đặc biệt, cùng với thành viên cùng nhóm (**Trần Văn Tưởng**), tôi đã chuyển đổi thành công bài toán Học sâu phân vùng cháy rừng từ ảnh vệ tinh Sentinel-2 lên kiến trúc **100% Serverless Event-Driven (CloudFront OAC + Lambda Container ONNX Runtime)** tại Region `ap-southeast-1`, trực tiếp xử lý các bài toán kỹ thuật thực tế như tối ưu RAM `3,008 MB`, tăng tốc suy luận ONNX CPU `3.1×–3.6×`, khắc phục S3 Presigned PUT `307 Redirect` và kiểm soát chi phí Scale-to-Zero.
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy, và tích cực trao đổi với đồng nghiệp để nâng cao hiệu quả công việc.
+Để phản ánh khách quan quá trình rèn luyện, tôi xin tự đánh giá bản thân theo các tiêu chí sau:
 
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
+| STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
+| :---: | :--- | :--- | :---: | :---: | :---: |
+| 1 | **Kiến thức và kỹ năng chuyên môn** | Nắm vững dịch vụ AWS cốt lõi; áp dụng thành công vào kiến trúc Serverless AI thực tế | ✅ | ☐ | ☐ |
+| 2 | **Khả năng tự học & nghiên cứu** | Tự tìm hiểu tài liệu AWS, gỡ lỗi Docker AL2023/ONNX và cập nhật kỹ thuật mới | ✅ | ☐ | ☐ |
+| 3 | **Tính chủ động trong công việc** | Chủ động đề xuất tối ưu tốc độ suy luận `stride=240` và thử nghiệm ảnh Sentinel-2 Việt Nam | ✅ | ☐ | ☐ |
+| 4 | **Kỷ luật & tuân thủ quy định** | Chấp hành quy trình nộp Worklog, tuân thủ Least-Privilege IAM và không lộ credentials | ☐ | ✅ | ☐ |
+| 5 | **Giao tiếp** | Trình bày vấn đề kỹ thuật, viết tài liệu song ngữ và phối hợp trao đổi công việc rõ ràng | ☐ | ✅ | ☐ |
+| 6 | **Làm việc nhóm (Teamwork)** | Phân chia rõ ràng, hỗ trợ đồng đội Trần Văn Tưởng kiểm thử chéo và triển khai CloudFront OAC | ✅ | ☐ | ☐ |
+| 7 | **Năng lực giải quyết vấn đề** | Chẩn đoán và xử lý triệt để lỗi Lambda INIT/OOM, S3 SigV4 `307`, giới hạn tài khoản AWS | ✅ | ☐ | ☐ |
+| 8 | **Tính cầu tiến** | Tiếp thu góp ý về sơ đồ kiến trúc AWS4, giao diện Web GIS và tối ưu trải nghiệm người dùng | ✅ | ☐ | ☐ |
+| 9 | **Đóng góp cho Workshop** | Trực tiếp phát triển lõi ONNX Lambda Worker, API Handler, script Sentinel-2 VN & kiểm thử E2E | ✅ | ☐ | ☐ |
+| 10 | **Tổng thể** | Đánh giá chung toàn bộ quá trình học tập và hoàn thành đồ án tốt nghiệp FCAJ | ✅ | ☐ | ☐ |
 
+### Điểm cần tiếp tục cải thiện
 
-| STT | Tiêu chí                            | Mô tả                                                                                            | Tốt | Khá | Trung bình |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
-| 1   | **Kiến thức và kỹ năng chuyên môn** | Hiểu biết về ngành, áp dụng kiến thức vào thực tế, kỹ năng sử dụng công cụ, chất lượng công việc | ✅   | ☐   | ☐          |
-| 2   | **Khả năng học hỏi**                | Tiếp thu kiến thức mới, học hỏi nhanh                                                            | ☐   | ✅   | ☐          |
-| 3   | **Chủ động**                        | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn                                                  | ✅   | ☐   | ☐          |
-| 4   | **Tinh thần trách nhiệm**           | Hoàn thành công việc đúng hạn, đảm bảo chất lượng                                                | ✅   | ☐   | ☐          |
-| 5   | **Kỷ luật**                         | Tuân thủ giờ giấc, nội quy, quy trình làm việc                                                   | ☐   | ☐   | ✅          |
-| 6   | **Tính cầu tiến**                   | Sẵn sàng nhận feedback và cải thiện bản thân                                                     | ☐   | ✅   | ☐          |
-| 7   | **Giao tiếp**                       | Trình bày ý tưởng, báo cáo công việc rõ ràng                                                     | ☐   | ✅   | ☐          |
-| 8   | **Hợp tác nhóm**                    | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm                                                 | ✅   | ☐   | ☐          |
-| 9   | **Ứng xử chuyên nghiệp**            | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc                                              | ✅   | ☐   | ☐          |
-| 10  | **Tư duy giải quyết vấn đề**        | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo                                                    | ☐   | ✅   | ☐          |
-| 11  | **Đóng góp vào dự án/tổ chức**      | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team                                         | ✅   | ☐   | ☐          |
-| 12  | **Tổng thể**                        | Đánh giá chung về toàn bộ quá trình thực tập                                                     | ✅   | ☐   | ☐          |
-
-### Cần cải thiện
-
-* Nâng cao tính kỹ luật, chấp hành nghiêm chỉnh nội quy của công ty hoặc bất kỳ trong một tổ chức nào
-* Cải thiện trong cách tư duy giải quyết vấn đề
-* Học cách giao tiếp tốt hơn trong giao tiếp hằng ngày và trong công việc, xử lý tình huống
+* **Ghi chép nhật ký & quản lý tiến độ đều đặn hơn:** Duy trì thói quen cập nhật Worklog theo đúng từng ngày học/làm lab ngay trong tuần thay vì dồn tổng hợp cuối chặng.
+* **Kỹ năng giao tiếp & trình bày tiếng Anh kỹ thuật:** Rèn luyện thêm khả năng thuyết trình kiến trúc bằng tiếng Anh và chuẩn bị sớm hơn cho các mốc kiểm tra chứng chỉ **AWS Solutions Architect – Associate (SAA-C03)**.
+* **Tự động hóa Infrastructure as Code (IaC):** Nghiên cứu chuyển dần bộ script triển khai AWS CLI hiện tại sang **AWS SAM / AWS CDK** để mở rộng quy mô chuyên nghiệp hơn trong các dự án tiếp theo.

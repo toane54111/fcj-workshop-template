@@ -15,7 +15,7 @@ pre: " <b> 1.1. </b> "
 
 | Day | Activities | Date | References |
 | --- | --- | --- | --- |
-| Friday | Created an AWS account and linked a payment card to complete the account setup. Completed credit-earning tasks, bringing the total AWS credits to USD 200 under the account's credit program. Studied and followed hands-on instructions in the First Cloud Journey learning path, covering account setup, cost management with AWS Budgets, AWS Support, and identity and access management with AWS IAM. | 9 October 2026 | [AWS Account Setup](https://000001.awsstudygroup.com/) · [AWS Budgets](https://000007.awsstudygroup.com/) · [AWS Support](https://000009.awsstudygroup.com/) · [AWS IAM](https://000002.awsstudygroup.com/) |
+| Friday | Created an AWS account and linked a payment card to complete the account setup. Completed credit-earning tasks, bringing the total AWS credits to USD 200 under the account's credit program. Studied and followed hands-on instructions in the First Cloud Journey learning path, covering account setup, cost management with AWS Budgets, AWS Support, and identity and access management with AWS IAM. | 9 October 2026 | [AWS Account Setup](https://000001.awsfcaj.com/) · [AWS Budgets](https://000007.awsfcaj.com/) · [AWS Support](https://000009.awsfcaj.com/) · [AWS IAM](https://000002.awsfcaj.com/) |
 
 ### Week 1 Achievements
 
