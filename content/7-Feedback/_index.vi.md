@@ -10,11 +10,11 @@ pre: " <b> 7. </b> "
 
 #### 1. Môi trường học tập và làm việc
 
-Các bài thực hành trên AWS Study Group giúp tôi làm quen với từng dịch vụ. Khi triển khai workshop, tôi có dịp kết hợp những kiến thức này để xử lý một bài toán cụ thể.
+Không gian làm việc tại văn phòng rộng rãi, thoáng mát. Ghế ngồi thoải mái và bàn đủ rộng để tôi vừa dùng laptop vừa ghi chép. Trong những buổi thực hành kéo dài, tôi thấy việc có sẵn ổ cắm điện gần chỗ ngồi rất tiện vì có thể sạc máy ngay tại bàn.
 
 #### 2. Hỗ trợ từ đội ngũ admin
 
-Qua hướng dẫn của các admin, tôi chú ý hơn đến việc cấp quyền IAM vừa đủ, đặt cảnh báo chi phí và dọn dẹp tài nguyên sau mỗi bài thực hành.
+Các admin luôn sẵn sàng hỗ trợ khi tôi có thắc mắc hoặc gặp khó khăn trong lúc thực hành. Nhờ những hướng dẫn đó, tôi chú ý hơn đến việc cấp quyền IAM vừa đủ, đặt cảnh báo chi phí và dọn dẹp tài nguyên sau mỗi bài thực hành.
 
 #### 3. Sự gắn kết giữa chuyên ngành và thực tiễn Cloud AI
 
@@ -34,10 +34,10 @@ Tôi **hài lòng** với chương trình thực tập FCAJ. Các buổi hướn
 
 * **Điều bạn hài lòng nhất trong thời gian thực tập?**
 
-  Phần thực hành triển khai ứng dụng trên AWS giúp tôi hiểu rõ cách các dịch vụ phối hợp với nhau. Ví dụ, khi kiểm tra một ảnh đầu vào, tôi có thể theo dõi cùng một mã tác vụ từ lúc tải lên S3 đến khi có kết quả trong DynamoDB và thông báo qua SNS.
+  Tôi hài lòng nhất vì đã tự tin hơn khi tìm hiểu một dịch vụ AWS mới. Trong lúc làm workshop, tôi dần hình thành thói quen đọc tài liệu, thử với một ví dụ nhỏ rồi mới áp dụng vào dự án của nhóm.
 * **Điều chương trình có thể cải thiện thêm cho các khóa thực tập sinh sau?**
 
-  Chương trình có thể bổ sung một danh sách ngắn các bước kiểm tra hạn mức tài khoản và yêu cầu xác minh trước khi triển khai. Điều này sẽ giúp các nhóm chủ động hơn khi sử dụng Lambda và CloudFront.
+  Theo tôi, chương trình có thể khuyến khích mỗi nhóm chia sẻ ngắn gọn về một khó khăn khi làm workshop và cách nhóm đã giải quyết. Những kinh nghiệm này sẽ giúp các bạn khóa sau biết nên bắt đầu từ đâu khi gặp tình huống tương tự.
 * **Bạn có giới thiệu chương trình FCAJ cho bạn bè không? Vì sao?**
 
   Có. Chương trình phù hợp với sinh viên muốn tìm hiểu AWS qua bài thực hành và có cơ hội vận dụng kiến thức vào một dự án cụ thể.

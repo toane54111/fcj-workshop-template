@@ -10,11 +10,11 @@ pre: " <b> 7. </b> "
 
 #### 1. Learning & Working Environment
 
-The AWS Study Group labs introduced individual services. The workshop gave me a chance to use them together to solve a specific problem.
+The office was spacious and well ventilated. The chairs were comfortable, and the desks had enough room for my laptop and notebook. I especially appreciated having a power outlet within reach on days when I used my laptop for the entire lab session.
 
 #### 2. Support from the admin team
 
-The admin team’s guidance helped me limit IAM permissions to what each task required, set cost alerts and clean up resources after each lab.
+The admins were always ready to help when I had questions or got stuck during a lab. Their guidance helped me limit IAM permissions to what each task required, set cost alerts and clean up resources after each lab.
 
 #### 3. Alignment Between Academic Major and Cloud Engineering
 
@@ -34,10 +34,10 @@ I am **satisfied** with the FCAJ internship. The guided sessions and hands-on la
 
 * **What satisfied you the most during the internship?**
 
-  Deploying an application on AWS helped me understand how the services work together. For example, I could use a job ID to follow an image from the S3 upload to the DynamoDB result and the SNS notification.
+  I was most pleased that I felt more confident learning a new AWS service on my own. As we prepared the workshop, I got into the habit of reading the documentation and trying a small example before using the service in our project.
 * **What could be improved for future FCAJ cohorts?**
 
-  A short checklist covering account quotas and verification requirements before deployment would help teams plan their work with Lambda and CloudFront.
+  I think the program could encourage each team to briefly describe one challenge they faced during the workshop and how they solved it. Those examples could give future interns a starting point when they run into a similar problem.
 * **Would you recommend FCAJ to your friends? Why?**
 
   Yes. I would recommend FCAJ to students who want to learn AWS through practical exercises and apply what they learn to a project.
