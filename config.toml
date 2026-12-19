@@ -16,7 +16,7 @@ home = [ "HTML", "RSS", "JSON"]
   # Git hub repo link
   editURL = ""
   description = "First Cloud AI Journey (FCAJ) Internship Report — Trần Quang Toản"
-  author = "tranquangtoandalat@gmail.com"
+  author = "Trần Quang Toản"
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false

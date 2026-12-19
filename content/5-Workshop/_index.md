@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-## Map burned areas in Sentinel-2 imagery with serverless AI on AWS
+## Serverless Wildfire Mapping and Alerts on AWS
 
-In this workshop you will deploy a web application in **Singapore (`ap-southeast-1`)**. A forest monitoring team can select a sample or upload a 12-band Sentinel-2 L2A GeoTIFF, compare three segmentation methods on a map, and review the estimated area in hectares.
+In this workshop you will deploy a serverless web application in **Singapore (`ap-southeast-1`)** to map burn scars and send alerts based on the estimated area. A forest monitoring team can select a sample or upload a 12-band Sentinel-2 L2A GeoTIFF, compare three segmentation methods on a map, and review the estimated area in hectares.
 
 The application processes images supplied by the user. It does not continuously watch a satellite feed. An alert flags a scene for review after processing. The mapped area alone cannot confirm an active fire.
 

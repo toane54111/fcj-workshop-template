@@ -8,7 +8,7 @@ pre: " <b> 1.8. </b> "
 
 ### Week 8 Objectives
 
-* Finalize the Serverless Event-Driven AWS architecture for the graduation project: **Wildfire Detection & Early Warning Platform on Sentinel-2 Imagery**.
+* Finalize the event-driven architecture for **Serverless Wildfire Mapping and Alerts on AWS** to map burn scars in Sentinel-2 imagery and send alerts based on estimated area.
 * Complete Phase 1 (local packaging): export PyTorch models to PyTorch-free ONNX, implement backend Lambda handlers, and pass end-to-end local smoke tests.
 
 ### Daily Worklog

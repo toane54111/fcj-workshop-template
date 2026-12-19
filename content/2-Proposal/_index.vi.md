@@ -6,8 +6,8 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-## Nền tảng AI Địa không gian Serverless Phát hiện & Cảnh báo Sớm Cháy rừng từ Ảnh Vệ tinh Sentinel-2
-*Kiến trúc AWS Event-Driven Scale-to-Zero kết hợp ONNX Runtime (U-Net & UPerNet) và Baseline V3*
+## Serverless Wildfire Mapping and Alerts on AWS
+*Khoanh vùng vết cháy trên ảnh Sentinel-2 và gửi cảnh báo theo diện tích ước tính bằng kiến trúc serverless trên AWS.*
 
 ---
 
@@ -33,7 +33,7 @@ Trình duyệt tải GeoTIFF trực tiếp lên S3 bằng URL ký sẵn. SQS chu
 
 Cả hai cùng kiểm tra ba tình huống trong [mục 5.6](../5-workshop/5.6-monitoring-testing/). Với mỗi ảnh, nhóm đối chiếu kết quả trên giao diện với trạng thái tác vụ, thông báo SNS hoặc bản ghi lỗi trong DLQ.
 
-Liên hệ nhóm qua `tranquangtoandalat@gmail.com` (Toản) và `23110170@student.hcmute.edu.vn` (Tưởng).
+Liên hệ nhóm qua `23110158@student.hcmute.edu.vn` (Toản) và `23110170@student.hcmute.edu.vn` (Tưởng).
 
 ---
 
@@ -52,7 +52,7 @@ Xây dựng kiến trúc **Serverless Event-Driven** trên AWS (`ap-southeast-1`
 * **Tối ưu suy luận trên CPU.** Với cùng cách chia ảnh EMSR239, mặt nạ ONNX của từng mô hình trùng với mặt nạ PyTorch tương ứng. Nhóm giữ trọng số FP32, đổi bước trượt từ 128 thành 240 pixel, xử lý tối đa 4 mảnh một lượt, bật `ORT_ENABLE_ALL` và tắt CPU memory arena. Khi đã nạp sẵn mô hình, thời gian xử lý EMSR239 và EMSR214 giảm lần lượt khoảng 3,1 và 3,6 lần.
 * **Vượt giới hạn upload 10 MB bằng S3 Presigned PUT:** API Gateway (HTTP API v2) + Lambda ZIP nhẹ (`wildfire-api-handler`) cấp URL có chữ ký SigV4 endpoint theo vùng (`s3.ap-southeast-1.amazonaws.com`) để trình duyệt tải thẳng file `.tif`/`.tiff` lên `s3://<data-bucket>/uploads/`.
 * **Tách rời & chịu lỗi bằng SQS + DLQ:** Sự kiện `s3:ObjectCreated:*` trên prefix `uploads/` (và lệnh chạy mẫu từ API) đẩy thông điệp vào `wildfire-inference-queue` kích hoạt `wildfire-inference-worker` (`BatchSize=1`, `MaximumConcurrency=2`). Các file hỏng/sai 12 band bị chặn ở tầng kiểm tra 3 lớp và cô lập sang `wildfire-inference-dlq` (`maxReceiveCount=2`), kích hoạt **CloudWatch Alarm**.
-* **Cảnh báo sớm thông minh & chống báo giả:** Worker sử dụng diện tích dự đoán của U-Net làm chuẩn kích hoạt **Amazon SNS** khi diện tích cháy ≥ 10 ha (kèm cờ `alert_sent` chống gửi trùng và liên kết Google Maps), triệt tiêu báo động giả trên vùng đô thị (`EMSR214`: U-Net chỉ `7.34 ha < 10 ha`, UPerNet `0.00 ha`).
+* **Cảnh báo theo ngưỡng diện tích.** Ở chế độ `all`, hệ thống gửi thông báo qua Amazon SNS khi U-Net ước tính diện tích vết cháy từ 10 ha trở lên. Với ảnh `EMSR214`, U-Net ước tính 7,34 ha nên hệ thống không gửi cảnh báo. UPerNet ước tính 0,00 ha trên cùng ảnh.
 
 #### Lợi ích và Hiệu quả đầu tư (ROI)
 * **Chi phí theo tải.** Với 100 ảnh mỗi tháng, AWS Pricing Calculator ước tính 3,20 USD/tháng. Để so sánh, phương án tham khảo dùng EC2 GPU và cơ sở dữ liệu chạy liên tục có chi phí giả định khoảng 440 USD/tháng. Mức chênh lệch phụ thuộc vào cấu hình và lượng ảnh thực tế.

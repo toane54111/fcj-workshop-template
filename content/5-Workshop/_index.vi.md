@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-## Khoanh vùng cháy trên ảnh Sentinel-2 bằng AI serverless trên AWS
+## Serverless Wildfire Mapping and Alerts on AWS
 
-Trong bài thực hành này, bạn sẽ triển khai một ứng dụng web tại **Singapore (`ap-southeast-1`)**. Đội giám sát rừng có thể chọn ảnh mẫu hoặc tải lên tệp GeoTIFF Sentinel-2 L2A 12 kênh, so sánh ba phương pháp phân vùng trên bản đồ và xem diện tích ước tính theo hecta.
+Trong bài thực hành này, bạn sẽ triển khai một ứng dụng web serverless tại **Singapore (`ap-southeast-1`)** để khoanh vùng vết cháy và gửi cảnh báo theo ngưỡng diện tích. Đội giám sát rừng có thể chọn ảnh mẫu hoặc tải lên tệp GeoTIFF Sentinel-2 L2A 12 kênh, so sánh ba phương pháp phân vùng trên bản đồ và xem diện tích ước tính theo hecta.
 
 Ứng dụng xử lý ảnh người dùng cung cấp. Hệ thống chưa tự động theo dõi ảnh vệ tinh liên tục. Cảnh báo sau khi xử lý giúp chọn ảnh cần kiểm tra thêm. Riêng diện tích dự đoán chưa đủ để kết luận có đám cháy đang diễn ra.
 

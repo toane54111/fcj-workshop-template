@@ -6,8 +6,8 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-## Serverless Geospatial AI & Automated Wildfire Early Warning Platform on Sentinel-2 Imagery
-*An Event-Driven Scale-to-Zero AWS Architecture with ONNX Runtime (U-Net & UPerNet) and Baseline V3*
+## Serverless Wildfire Mapping and Alerts on AWS
+*Mapping burn scars in Sentinel-2 imagery and sending alerts based on the estimated burned area.*
 
 ---
 
@@ -33,7 +33,7 @@ The browser uploads GeoTIFFs directly to S3 using presigned URLs. SQS queues the
 
 Both members checked the three scenarios in [section 5.6](../5-workshop/5.6-monitoring-testing/). For each image, the team compared the web result with the job status, SNS notification or dead-letter queue record.
 
-Team contacts are `tranquangtoandalat@gmail.com` (Toản) and `23110170@student.hcmute.edu.vn` (Tưởng).
+Team contacts are `23110158@student.hcmute.edu.vn` (Toản) and `23110170@student.hcmute.edu.vn` (Tưởng).
 
 ---
 
@@ -52,7 +52,7 @@ We implement an **AWS Serverless Event-Driven Pipeline (`ap-southeast-1`)**:
 * **CPU inference.** With identical tiling on EMSR239, each exported ONNX model reproduced its PyTorch mask. We kept FP32 weights, increased the stride from 128 to 240 pixels, batched up to four tiles, enabled `ORT_ENABLE_ALL` and disabled the CPU memory arena. Warm processing on EMSR239 and EMSR214 was about 3.1× and 3.6× faster, respectively.
 * **Direct Large-File Ingestion via Regional S3 Presigned PUT:** API Gateway (HTTP API v2) + a lightweight Python 3.12 ZIP Lambda (`wildfire-api-handler`) issues regional SigV4 Presigned URLs (`s3.ap-southeast-1.amazonaws.com`) so browsers stream large `.tif`/`.tiff` files directly to `s3://<data-bucket>/uploads/`.
 * **Asynchronous Decoupling & Fault Tolerance (SQS + DLQ):** S3 `ObjectCreated` events on `uploads/` (and sample triggers from the API) enqueue messages into `wildfire-inference-queue` consumed by `wildfire-inference-worker` (`BatchSize=1`, `MaximumConcurrency=2`). Invalid scenes fail 3-layer validation and redrive to `wildfire-inference-dlq` (`maxReceiveCount=2`), firing **CloudWatch Alarms**.
-* **False-Positive-Resistant Early Warning:** U-Net burned area serves as the primary trigger for **Amazon SNS** (≥ 10 ha, idempotency-guarded via `alert_sent` and enriched with a Google Maps satellite link), keeping non-fire urban scenes below threshold (`EMSR214`: U-Net `7.34 ha < 10 ha`, UPerNet `0.00 ha` → zero false dispatch).
+* **Area threshold alerts.** In `all` mode, the system sends a notification through Amazon SNS when U-Net estimates a burned area of at least 10 ha. For `EMSR214`, U-Net estimated 7.34 ha, so the system sent no alert. UPerNet estimated 0.00 ha for the same scene.
 
 #### Benefits and Return on Investment (ROI)
 * **Cost at the target workload.** AWS Pricing Calculator estimates USD 3.20 per month for 100 scenes. Our comparison assumes about USD 440 per month for an always-on EC2 GPU instance and database. The difference depends on configuration and volume.

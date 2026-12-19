@@ -8,7 +8,7 @@ pre: " <b> 1.8. </b> "
 
 ### Mục tiêu tuần 8
 
-* Chốt kiến trúc Serverless Event-Driven cho đồ án tốt nghiệp **Nền tảng AI Phát hiện & Cảnh báo Sớm Cháy rừng từ ảnh vệ tinh Sentinel-2**.
+* Chốt kiến trúc hướng sự kiện cho đề tài **Serverless Wildfire Mapping and Alerts on AWS** để khoanh vùng vết cháy trên ảnh Sentinel-2 và gửi cảnh báo theo ngưỡng diện tích.
 * Hoàn thành Giai đoạn 1 (đóng gói cục bộ): chuyển đổi mô hình PyTorch sang ONNX không phụ thuộc PyTorch, xây dựng backend Lambda handlers và kiểm thử nội bộ toàn luồng.
 
 ### Nhật ký công việc

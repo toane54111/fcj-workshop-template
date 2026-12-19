@@ -12,7 +12,7 @@ chapter: false
 
 &emsp; **Số điện thoại:** 0389968322
 
-&emsp; **Email:** tranquangtoandalat@gmail.com
+&emsp; **Email:** 23110158@student.hcmute.edu.vn
 
 &emsp; **Trường:** Trường Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh (HCM-UTE)
 
@@ -23,6 +23,8 @@ chapter: false
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
 &emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 01/01/2027
+
+&emsp; **Đề tài workshop:** [Serverless Wildfire Mapping and Alerts on AWS](5-workshop/)
 
 ![Ảnh chân dung Trần Quang Toản](/images/avatar.jpg)
 

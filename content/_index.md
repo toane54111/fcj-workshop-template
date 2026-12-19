@@ -12,7 +12,7 @@ chapter: false
 
 &emsp; **Phone Number:** 0389968322
 
-&emsp; **Email:** tranquangtoandalat@gmail.com
+&emsp; **Email:** 23110158@student.hcmute.edu.vn
 
 &emsp; **University:** Ho Chi Minh City University of Technology and Engineering (HCM-UTE)
 
@@ -23,6 +23,8 @@ chapter: false
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
 &emsp; **Internship Duration:** October 1, 2026 – January 1, 2027
+
+&emsp; **Workshop title:** [Serverless Wildfire Mapping and Alerts on AWS](5-workshop/)
 
 ![Portrait of Trần Quang Toản](/images/avatar.jpg)
 
