@@ -256,3 +256,12 @@ div.notices.info p {
   border-radius: 4px;
   cursor: zoom-in;
 }
+
+/* Keep the original portrait available in the zoom view on both home pages. */
+#body-inner img[src$="/images/avatar.jpg"] {
+  display: block;
+  max-width: min(100%, 18rem, 36vh);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  margin: 1.5rem auto;
+}
